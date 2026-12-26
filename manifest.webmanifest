@@ -1,0 +1,17 @@
+{
+  "name": "Abi-Trainer Mathe",
+  "short_name": "Abi-Trainer",
+  "description": "Tägliche 10-Minuten-Runde für das Mathe-Abitur, Prüfungsteil A – offline, ohne Konto.",
+  "lang": "de",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6fa",
+  "theme_color": "#1f4e79",
+  "icons": [
+    {"src": "symbole/symbol-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "symbole/symbol-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "symbole/symbol-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
