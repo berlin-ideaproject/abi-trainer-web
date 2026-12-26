@@ -1,5 +1,5 @@
 // Service Worker: App offline verfügbar machen. Grundgerüst beim Installieren, Aufgaben-Dateien beim ersten Laden.
-const STAND = "abi-trainer-9b7174c6";
+const STAND = "abi-trainer-65412ffa";
 const GRUND = ["./", "index.html", "manifest.webmanifest", "daten/katalog.js", "symbole/symbol-192.png", "symbole/symbol-512.png"];
 
 self.addEventListener("install", e => {

@@ -197,7 +197,8 @@ function profilWechseln(id) { sichern(); PR.aktiv = id; schreib(PROFILE, PR); R 
 function profilNeu() { const id = "p" + Date.now().toString(36); PR.liste.push({id, name: ""}); schreib(PROFILE, PR); profilWechseln(id); }
 function profilLoeschen(id) {
   PR.liste = PR.liste.filter(p => p.id !== id); localStorage.removeItem(DATEN_V2 + id);
-  if (!PR.liste.length) PR.liste.push({id: "p1", name: ""});
+  if (id === PR.aktiv) S = null;      // sonst schreibt profilWechseln() den gelöschten Lernstand gleich wieder zurück
+  if (!PR.liste.length) PR.liste.push({id: "p" + Date.now().toString(36), name: ""});
   schreib(PROFILE, PR); profilWechseln(PR.liste[0].id);
 }
 function einstellungenAnwenden() {
