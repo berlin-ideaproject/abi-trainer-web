@@ -1,7 +1,7 @@
 {
-  "name": "Abi-Trainer Mathe",
+  "name": "Abi-Trainer Mathe – Abitur und Klasse 5–10",
   "short_name": "Abi-Trainer",
-  "description": "Tägliche 10-Minuten-Runde für das Mathe-Abitur, Prüfungsteil A – offline, ohne Konto.",
+  "description": "Mathe üben von Klasse 5 bis zum Abitur: Themen, Kurztests, Klassenarbeiten und Aufgaben im Abi-Stil mit Lösungen – offline, ohne Konto.",
   "lang": "de",
   "start_url": "./index.html",
   "scope": "./",

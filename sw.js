@@ -1,6 +1,6 @@
 // Service Worker: App offline verfügbar machen. Grundgerüst beim Installieren, Aufgaben-Dateien beim ersten Laden.
-const STAND = "abi-trainer-88a95501";
-const GRUND = ["./", "index.html", "manifest.webmanifest", "symbole/symbol-192.png", "symbole/symbol-512.png"];
+const STAND = "abi-trainer-9b7174c6";
+const GRUND = ["./", "index.html", "manifest.webmanifest", "daten/katalog.js", "symbole/symbol-192.png", "symbole/symbol-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(STAND).then(c => c.addAll(GRUND)).then(() => self.skipWaiting()));

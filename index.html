@@ -2,103 +2,251 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f4e79">
+<meta name="description" content="Abi-Trainer Mathe: Mathe üben von Klasse 5 bis zum Abitur – Aufgaben im Abi-Stil mit vollständigen Lösungen, Prüfungsteil A ohne Taschenrechner, Analysis, Stochastik, Geometrie, Kurztests und Klassenarbeiten. Offline, ohne Konto.">
+<meta name="keywords" content="Abitur, Abi, Mathe, Mathematik, Abiturvorbereitung, Mathe-Abi, Prüfungsteil A, ohne Taschenrechner, Analysis, Stochastik, Geometrie, Oberstufe, Klasse 5, Klasse 6, Klasse 7, Klasse 8, Klasse 9, Klasse 10, Übungen mit Lösungen">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="symbole/symbol-192.png">
 <link rel="apple-touch-icon" href="symbole/symbol-180.png">
-<title>Abi-Trainer Mathe – Prüfungsteil A (Prototyp)</title>
+<title>Abi-Trainer Mathe – Abitur und Klasse 5–10 üben mit Lösungen</title>
 <style>
-:root{--farbe:#1f4e79;--akzent:#f2a900;--hell:#f3f6fa;--gruen:#1a7f37;--rot:#c62828;--gelb:#b26a00}
+:root{--farbe:#1f4e79;--farbe2:#2b6cb0;--akzent:#f2a900;--bg:#f3f6fa;--karte:#fff;--text:#1d2430;--grau:#5b6573;--rand:#d3dbe6;--weich:#e7edf5;--gruen:#1a7f37;--rot:#c62828;--nav:68px}
+[data-dunkel]{--bg:#10161f;--karte:#1a2330;--text:#e6ebf2;--grau:#9aa6b6;--rand:#2e3a4b;--weich:#243246;--farbe2:#7fb0e6}
+[data-gross]{font-size:19px}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--hell);color:#1d2430;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;-webkit-text-size-adjust:100%}
-button{font:inherit;cursor:pointer;touch-action:manipulation}
-.kopf{background:var(--farbe);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.kopf b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kopf .zurueck{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:8px;padding:4px 10px;font:inherit;font-weight:700;cursor:pointer;flex:none}
-.kopf .zurueck[hidden]{display:none}
-.kopf .chip{background:rgba(255,255,255,.16);border-radius:8px;padding:2px 10px;font-weight:700;font-variant-numeric:tabular-nums}
-main{max-width:760px;margin:0 auto;padding:14px}
-.karte{background:#fff;border-radius:14px;padding:16px 18px;margin:0 0 14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-h1{font-size:26px;margin:4px 0 8px;color:var(--farbe)}h2{font-size:20px;margin:0 0 10px;color:var(--farbe)}
-.klein{font-size:14px;color:#5b6573}
-.knopf{background:var(--farbe);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700}
-.knopf.zweit{background:#e7edf5;color:var(--farbe)}.knopf.gruen{background:var(--gruen)}.knopf.rot{background:var(--rot)}
+html,body{margin:0;background:var(--bg);color:var(--text);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;-webkit-text-size-adjust:100%}
+[data-gross] body,[data-gross] html{font-size:19px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+a{color:var(--farbe2)}
+.kopf{background:var(--farbe);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:20;box-shadow:0 2px 6px rgba(0,0,0,.2);min-height:52px}
+.kopf b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:18px}
+.kopf .ks{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:9px;padding:5px 11px;font-weight:700;flex:none}
+.kopf .ks[hidden]{display:none}
+.kopf .chip{background:rgba(255,255,255,.16);border-radius:9px;padding:3px 10px;font-weight:700;font-variant-numeric:tabular-nums;flex:none}
+.kopf .chip.rot{background:var(--rot)}
+main{max-width:780px;margin:0 auto;padding:14px 14px calc(var(--nav) + 24px + env(safe-area-inset-bottom))}
+body.sitzung main{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+body.tasten main{padding-bottom:300px}
+.karte{background:var(--karte);border-radius:16px;padding:16px 18px;margin:0 0 14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h1{font-size:26px;margin:2px 0 8px;color:var(--farbe2)}h2{font-size:20px;margin:0 0 10px;color:var(--farbe2)}h3{font-size:17px;margin:12px 0 6px}
+[data-dunkel] h1,[data-dunkel] h2{color:#9cc4f0}
+.klein{font-size:14px;color:var(--grau)}
+.knopf{background:var(--farbe);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:700;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.knopf.zweit{background:var(--weich);color:var(--farbe2)}.knopf.gruen{background:var(--gruen)}.knopf.rot{background:var(--rot)}
+.knopf.voll{width:100%}.knopf.klein{padding:7px 12px;font-size:15px}
 .knopf:disabled{opacity:.45;cursor:default}
 .reihe{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-input.text{font:inherit;padding:10px 12px;border:2px solid #c5d0de;border-radius:10px;width:100%;background:#fff}
-input.text:focus{outline:none;border-color:var(--farbe)}
-.gebiete{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
-.gebiete button{border:2px solid #c5d0de;background:#fff;border-radius:12px;padding:12px;text-align:left}
-.gebiete button.an{border-color:var(--farbe);background:#e9f1fb}
-.gebiete button b{display:block;color:var(--farbe)}
-.werte{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
-.werte div{background:var(--hell);border-radius:10px;padding:10px 4px}.werte b{display:block;font-size:24px;color:var(--farbe)}
-.ziel{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #eef1f5}
-.ampel{width:14px;height:14px;border-radius:50%;flex:none;background:#c5d0de}
-.ampel.g{background:var(--gruen)}.ampel.y{background:var(--akzent)}.ampel.r{background:var(--rot)}
-.ziel .tx{flex:1}.ziel .q{font-size:13px;color:#5b6573;white-space:nowrap}
-.fortschritt{height:6px;background:#e3e9f1;border-radius:3px;overflow:hidden;margin:6px 0 2px}.fortschritt i{display:block;height:100%;background:var(--akzent)}
+.zwischen{display:flex;justify-content:space-between;align-items:center;gap:10px}
+input.text,select.text,textarea.text{padding:10px 12px;border:2px solid var(--rand);border-radius:10px;width:100%;background:var(--karte)}
+input.text:focus,select.text:focus,textarea.text:focus{outline:none;border-color:var(--farbe2)}
+/* untere Leiste */
+nav.leiste{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--karte);border-top:1px solid var(--rand);display:flex;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 8px rgba(0,0,0,.06)}
+nav.leiste button{flex:1;border:0;background:none;padding:7px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;color:var(--grau);min-height:var(--nav)}
+nav.leiste button i{font-style:normal;font-size:22px;line-height:1.2}
+nav.leiste button.an{color:var(--farbe2);font-weight:700}
+nav.leiste button.an i{transform:scale(1.1)}
+body.sitzung nav.leiste,body.tasten nav.leiste{display:none}
+/* Kacheln */
+.kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.kachel{border:2px solid var(--rand);background:var(--karte);border-radius:14px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:100px;position:relative}
+.kachel b{color:var(--farbe2);line-height:1.25}
+.kachel .klein{margin-top:auto}
+.ring{--p:0;width:42px;height:42px;border-radius:50%;background:conic-gradient(var(--gruen) calc(var(--p)*1%),var(--weich) 0);display:grid;place-items:center;flex:none}
+.ring span{width:32px;height:32px;border-radius:50%;background:var(--karte);display:grid;place-items:center;font-size:11px;font-weight:700}
+.abz{position:absolute;top:8px;right:8px;font-size:12px;background:var(--gruen);color:#fff;border-radius:8px;padding:1px 7px;font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:2px solid var(--rand);background:var(--karte);border-radius:20px;padding:6px 14px;font-weight:600}
+.chips button.an{background:var(--farbe);border-color:var(--farbe);color:#fff}
+.liste{list-style:none;margin:0;padding:0}
+.liste>li{border-top:1px solid var(--rand);padding:10px 0}
+.liste>li:first-child{border-top:0}
+.zeile{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:0}
+.zeile .tx{flex:1;min-width:0}
+.pfeil{color:var(--grau);font-size:20px}
+/* Unterthemen und Stufen */
+.ut{border-top:1px solid var(--rand);padding:12px 0}
+.ut:first-of-type{border-top:0}
+.stufen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.stufen button{border:2px solid var(--rand);background:var(--karte);border-radius:12px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700;font-size:14px}
+.stufen button .st{letter-spacing:2px;color:var(--akzent);font-size:15px}
+.stufen button.s1{border-color:#9fd3ad}.stufen button.s2{border-color:#f6c28b}.stufen button.s3{border-color:#ef9a9a}
+.stufen button.zu{opacity:.65}
+.stufe{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;border-radius:6px;padding:1px 7px;color:#fff}
+.s1b{background:var(--gruen)}.s2b{background:#ef6c00}.s3b{background:var(--rot)}
+.be{display:inline-block;background:var(--farbe2);color:#fff;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:700}
+/* Aufgaben */
+.fortschritt{height:6px;background:var(--weich);border-radius:3px;overflow:hidden;margin:6px 0 2px}.fortschritt i{display:block;height:100%;background:var(--akzent)}
 .bild svg{max-width:100%;height:auto;display:block}
 .bild{overflow-x:auto}
+[data-dunkel] .bild{filter:invert(.88) hue-rotate(180deg)}
 .feld{margin:10px 0}.feld label{display:block;font-weight:700;margin-bottom:4px}
-.hinweis{font-size:14px;color:#5b6573;margin-top:4px}
+.hinweis{font-size:14px;color:var(--grau);margin-top:4px}
 .meldung{margin-top:10px;font-weight:700;min-height:1.4em}.meldung.ok{color:var(--gruen)}.meldung.falsch{color:var(--rot)}
-.tipp{background:#fff7e0;border-left:4px solid var(--akzent);padding:8px 12px;border-radius:6px;margin-top:10px}
-.weg{border-top:2px dashed #c5d0de;margin-top:14px;padding-top:10px}
-.wahl{display:flex;gap:8px;flex-wrap:wrap}.wahl button{border:2px solid #c5d0de;background:#fff;border-radius:10px;padding:10px 14px}
-.stufe{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;border-radius:6px;padding:1px 7px;color:#fff}
-.s1{background:var(--gruen)}.s2{background:#ef6c00}.s3{background:var(--rot)}
-textarea{width:100%;font:13px/1.3 monospace;min-height:80px;border:2px solid #c5d0de;border-radius:10px;padding:8px}
-.liste li{margin:4px 0}
+.tipp{background:#fff7e0;color:#4a3a00;border-left:4px solid var(--akzent);padding:8px 12px;border-radius:6px;margin-top:10px}
+.weg{border-top:2px dashed var(--rand);margin-top:14px;padding-top:10px}
+.wahl{display:flex;gap:8px;flex-wrap:wrap}.wahl button{border:2px solid var(--rand);background:var(--karte);border-radius:10px;padding:10px 14px}
+.werte{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.werte div{background:var(--bg);border-radius:12px;padding:10px 4px}.werte b{display:block;font-size:24px;color:var(--farbe2)}
+.ampel{width:12px;height:12px;border-radius:50%;flex:none;background:var(--rand)}
+.ampel.g{background:var(--gruen)}.ampel.y{background:var(--akzent)}.ampel.r{background:var(--rot)}
+.balken{height:10px;background:var(--weich);border-radius:5px;overflow:hidden}.balken i{display:block;height:100%;background:var(--gruen)}
+table.tab{width:100%;border-collapse:collapse;font-size:15px}
+table.tab td,table.tab th{border-top:1px solid var(--rand);padding:7px 4px;text-align:left;vertical-align:top}
+table.tab th{font-size:13px;color:var(--grau);border-top:0}
+.ok{color:var(--gruen);font-weight:700}.nein{color:var(--rot);font-weight:700}
+/* Kalender */
+.kal{display:grid;grid-template-rows:repeat(7,12px);grid-auto-flow:column;grid-auto-columns:12px;gap:3px;overflow-x:auto;padding-bottom:4px}
+.kal i{border-radius:3px;background:var(--weich)}.kal i.a{background:var(--gruen)}.kal i.h{outline:2px solid var(--akzent)}
+/* Abi-Stil */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--weich);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;background:none;border-radius:10px;padding:8px 4px;font-weight:700;color:var(--farbe2)}
+.seg button.an{background:var(--karte);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.material.angeheftet{position:sticky;top:60px;z-index:10;max-height:42vh;overflow:auto;border:2px solid var(--akzent)}
+.teil{border-left:4px solid var(--farbe2)}
+.teil .kopfz{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.teil .nr{font-weight:800;color:var(--farbe2);font-size:18px}
+.loesung{background:var(--bg);border-radius:12px;padding:10px;margin-top:10px}
+.loesung .bild{margin:4px 0}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:36px;height:36px;border-radius:10px;border:2px solid var(--rand);background:var(--karte);font-weight:800}
+.stepper b{min-width:56px;text-align:center}
+.uhr{font-variant-numeric:tabular-nums}
+/* Mathe-Tastatur */
+#tastatur{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#d7dde6;padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:none;box-shadow:0 -2px 10px rgba(0,0,0,.2)}
+[data-dunkel] #tastatur{background:#0b1017}
+body.tasten #tastatur{display:block}
+#tastatur .tz{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:5px;max-width:560px;margin-left:auto;margin-right:auto}
+#tastatur button{border:0;border-radius:9px;background:#fff;color:#1d2430;height:44px;font-size:19px;font-weight:600;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+[data-dunkel] #tastatur button{background:#2a3546;color:#e6ebf2}
+#tastatur button.f{background:#b8c2d0}[data-dunkel] #tastatur button.f{background:#3b4a60}
+#tastatur button.ok{background:var(--farbe);color:#fff}
+.versteckt{display:none!important}
+.leer{color:var(--grau);text-align:center;padding:20px 0}
+.unterpunkt{margin-left:18px}
+@media (min-width:700px){.zwei{display:grid;grid-template-columns:1fr 1fr;gap:14px}.zwei>.karte{margin:0}}
 </style>
+<script src="daten/katalog.js"></script>
 </head>
 <body>
-<div class="kopf"><button class="zurueck" id="zurueck" hidden title="Runde pausieren – später geht es hier weiter">← Übersicht</button><b id="kopf">Abi-Trainer · Prüfungsteil A</b><span class="chip" id="serie" title="Tage am Stück">🔥 0</span></div>
+<div class="kopf"><button class="ks" id="zurueck" hidden aria-label="Zurück">←</button><b id="kopf">Abi-Trainer</b><span class="chip" id="uhr" hidden></span><span class="chip" id="serie" title="Tage am Stück">🔥 0</span></div>
 <main id="main"></main>
+<nav class="leiste" id="leiste">
+  <button data-tab="heute"><i>🏠</i>Heute</button>
+  <button data-tab="themen"><i>📚</i>Themen</button>
+  <button data-tab="tests"><i>📝</i>Tests</button>
+  <button data-tab="stand"><i>📈</i>Stand</button>
+  <button data-tab="mehr"><i>☰</i>Mehr</button>
+</nav>
+<div id="tastatur" aria-hidden="true"></div>
 <script>
 "use strict";
-// ---------------------------------------------------------------- Grundlagen
-const GEBIETE = [["analysis", "Analysis"], ["stochastik", "Stochastik"], ["geometrie", "Geometrie"]];
-const RUNDE = 10, FAECHER = [0, 1, 2, 4, 7, 14];          // Fach 1–5: so viele Tage bis zur nächsten Wiederholung
-const SPEICHER = "abi_trainer_v1";
+// ======================================================================== Grundlagen
+const VERSION = "2.0";
+const RUNDE = 10, FAECHER = [0, 1, 2, 4, 7, 14];          // Leitner: Fach 1–5 → so viele Tage bis zur Wiederholung
 const X_STELLEN = [0.7, 1.3, 2.1, 2.9, 3.6];
+const PROFILE = "abi_trainer_profile", DATEN_V2 = "abi_trainer_v2_", ALT_V1 = "abi_trainer_v1";
 const $ = (s, el = document) => el.querySelector(s);
-const ESC = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const ESC = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const main = () => $("#main");
 function heute() { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
+function datumVon(tag) { return new Date(tag * 86400000).toLocaleDateString("de-DE", {day: "numeric", month: "short", timeZone: "UTC"}); }
+const mmss = s => `${s < 0 ? "-" : ""}${Math.floor(Math.abs(s) / 60)}:${String(Math.abs(s) % 60).padStart(2, "0")}`;
+const STUFEN = ["", "einfach", "mittel", "schwer"];
+const GEBIETE = [["analysis", "Analysis"], ["stochastik", "Stochastik"], ["geometrie", "Geometrie"]];
 
-let S = null;                      // Spielstand (localStorage)
-function neu() { return {name: "", gebiet: "analysis", karten: {}, tage: [], runden: []}; }
-function laden() { try { S = Object.assign(neu(), JSON.parse(localStorage.getItem(SPEICHER)) || {}); } catch (e) { S = neu(); } }
-function sichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(S)); } catch (e) { /* privates Fenster */ } }
+const KAT = window.ABI_KATALOG || {klassen: [], laender: [], themen: [], abistil: []};
+const THEMEN = {}, UT = {}, STILMETA = {};
+KAT.themen.forEach(t => { THEMEN[t.id] = t; t.ut.forEach((u, i) => { UT[u.id] = Object.assign({thema: t, i}, u); }); });
+KAT.abistil.forEach(a => { STILMETA[a.id] = a; });
+const klasseTitel = id => (KAT.klassen.find(k => k.id === id) || {titel: id}).titel;
 
-// ---------------------------------------------------------------- Pools nachladen (je Gebiet eine Datei)
-window.ABI_POOL = window.ABI_POOL || {};
-function poolLaden(id) {
-  return new Promise((ok, fehl) => {
-    if (ABI_POOL[id]) return ok(ABI_POOL[id]);
-    const s = document.createElement("script");
-    s.src = `pool_${id}.js`;
-    s.onload = () => {
-      const p = ABI_POOL[id];
-      const g = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      g.setAttribute("style", "position:absolute;width:0;height:0;overflow:hidden");
-      g.innerHTML = `<defs>${p.glyphen}</defs>`;
-      document.body.appendChild(g);
-      ok(p);
+// ======================================================================== Speicher und Profile
+let PR = null;                     // {aktiv, liste: [{id, name}]}
+let S = null;                      // Lernstand des aktiven Profils
+function neu() {
+  return {v: 2, name: "", klasse: "", land: "_", karten: {}, verlauf: {}, tage: [], runden: [], tests: [], laufend: null,
+    merken: [], stil: {}, notizen: {}, einst: {dunkel: false, gross: false, tastatur: "auto"}, abiDatum: "", zuletzt: null,
+    probe: null, heute: {d: 0, n: 0}};
+}
+function lies(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+function schreib(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* privates Fenster / voll */ } }
+function sichern() { if (PR && S) { schreib(DATEN_V2 + PR.aktiv, S); const p = PR.liste.find(x => x.id === PR.aktiv); if (p && p.name !== S.name) { p.name = S.name; schreib(PROFILE, PR); } } }
+function vonV1(alt) {                // Lernstand der ersten Version (nur Abitur Prüfungsteil A) übernehmen
+  const s = Object.assign(neu(), {name: alt.name || "", klasse: "abi", karten: alt.karten || {}, tage: alt.tage || [], runden: alt.runden || []});
+  if (alt.laufend && alt.laufend.ids) s.laufend = {art: "tagesrunde", titel: "Tagesrunde", ids: alt.laufend.ids, i: alt.laufend.i || 0, r: alt.laufend.r || 0, sek: alt.laufend.sek || 0, test: false, erg: []};
+  for (const [id, k] of Object.entries(s.karten)) { if (k.l === undefined) k.l = k.n && k.r === k.n ? 1 : (k.f > 1 ? 1 : 0); }
+  return s;
+}
+function laden() {
+  PR = lies(PROFILE);
+  if (!PR || !PR.liste || !PR.liste.length) {
+    const alt = lies(ALT_V1);
+    PR = {aktiv: "p1", liste: [{id: "p1", name: alt && alt.name || ""}]};
+    schreib(PROFILE, PR);
+    if (alt) schreib(DATEN_V2 + "p1", vonV1(alt));
+  }
+  S = Object.assign(neu(), lies(DATEN_V2 + PR.aktiv) || {});
+  S.einst = Object.assign(neu().einst, S.einst || {});
+  einstellungenAnwenden();
+}
+function profilWechseln(id) { sichern(); PR.aktiv = id; schreib(PROFILE, PR); R = null; window.R = null; laden(); V = [{v: "heute"}]; zeige(); }
+function profilNeu() { const id = "p" + Date.now().toString(36); PR.liste.push({id, name: ""}); schreib(PROFILE, PR); profilWechseln(id); }
+function profilLoeschen(id) {
+  PR.liste = PR.liste.filter(p => p.id !== id); localStorage.removeItem(DATEN_V2 + id);
+  if (!PR.liste.length) PR.liste.push({id: "p1", name: ""});
+  schreib(PROFILE, PR); profilWechseln(PR.liste[0].id);
+}
+function einstellungenAnwenden() {
+  const d = document.documentElement;
+  if (S.einst.dunkel) d.setAttribute("data-dunkel", ""); else d.removeAttribute("data-dunkel");
+  if (S.einst.gross) d.setAttribute("data-gross", ""); else d.removeAttribute("data-gross");
+  const m = $('meta[name="theme-color"]'); if (m) m.content = S.einst.dunkel ? "#0d1b2a" : "#1f4e79";
+}
+
+// ======================================================================== Aufgaben-Dateien nachladen
+window.ABI_DATEN = window.ABI_DATEN || {};
+const AUFG = {}, STIL = {}, LADE = {};
+function datei(key) {
+  if (LADE[key]) return LADE[key];
+  LADE[key] = new Promise((ok, fehl) => {
+    const fertig = () => {
+      const d = ABI_DATEN[key];
+      if (!d) { delete LADE[key]; return fehl(new Error(`Aufgaben „${key}“ fehlen.`)); }
+      if (!d._ok) {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        g.setAttribute("style", "position:absolute;width:0;height:0;overflow:hidden");
+        g.innerHTML = `<defs>${d.glyphen}</defs>`;
+        document.body.appendChild(g);
+        d.aufgaben.forEach(a => { a.f = key; (key.startsWith("stil_") ? STIL : AUFG)[a.id] = a; });
+        d._ok = true;
+      }
+      ok(d);
     };
-    s.onerror = () => fehl(new Error(`pool_${id}.js fehlt`));
+    if (ABI_DATEN[key]) return fertig();
+    const s = document.createElement("script");
+    s.src = `daten/${key}.js`;
+    s.onload = fertig;
+    s.onerror = () => { delete LADE[key]; s.remove(); fehl(new Error(`Aufgaben „${key}“ konnten nicht geladen werden. Bitte einmal mit Internet öffnen.`)); };
     document.head.appendChild(s);
   });
+  return LADE[key];
 }
-const gebieteVon = id => id === "gemischt" ? GEBIETE.map(g => g[0]) : [id];
-async function aufgabenVon(id) { const ps = await Promise.all(gebieteVon(id).map(poolLaden)); return ps.flatMap(p => p.aufgaben); }
-function kapitelVon(id) { return gebieteVon(id).flatMap(g => ABI_POOL[g] ? ABI_POOL[g].kapitel : []); }
+function dateiVon(id) {
+  let m = /^(t\d+)-/.exec(id); if (m) return m[1];
+  m = /^(analysis|stochastik|geometrie)\d/.exec(id); if (m) return "abi_" + m[1];
+  m = /^(stil_[a-z]+)-/.exec(id); if (m) return m[1];
+  return null;
+}
+async function ladeFuer(ids) { await Promise.all([...new Set(ids.map(dateiVon).filter(Boolean))].map(datei)); }
+const aufgabenIn = key => (ABI_DATEN[key] && ABI_DATEN[key].aufgaben) || [];
 
-// ---------------------------------------------------------------- Rechnen (Eingaben auswerten)
+// ======================================================================== Eingaben auswerten
 function rechne(src, vars) {
-  let s = String(src).toLowerCase().replace(/[·×∙*]/g, "*").replace(/:/g, "/").replace(/²/g, "^2").replace(/³/g, "^3")
+  let s = String(src).toLowerCase().replace(/[·×∙*]/g, "*").replace(/[:÷]/g, "/").replace(/²/g, "^2").replace(/³/g, "^3")
     .replace(/[−–]/g, "-").replace(/π/g, "pi").replace(/√/g, "sqrt").replace(/wurzel/g, "sqrt").replace(/,/g, ".").replace(/\s+/g, "");
   const tok = s.match(/\d+(\.\d+)?|\.\d+|sqrt|ln|sin|cos|pi|[a-z]|[-+*/^()]/g);
   if (!tok || tok.join("") !== s) return NaN;
@@ -111,7 +259,7 @@ function rechne(src, vars) {
     if (/^[\d.]/.test(t)) { i++; return parseFloat(t); }
     if (t in FN) { i++; return FN[t](tok[i] === "(" ? atom() : potenz()); }
     if (t === "pi") { i++; return Math.PI; }
-    if (t === "e") { i++; return Math.E; }
+    if (t === "e" && !("e" in vars)) { i++; return Math.E; }
     if (/^[a-z]$/.test(t)) { i++; if (!(t in vars)) throw 0; return vars[t]; }
     throw 0;
   }
@@ -130,7 +278,8 @@ function rechne(src, vars) {
   try { const v = ausdruck(); return i === tok.length ? v : NaN; } catch (e) { return NaN; }
 }
 const gleich = (a, b) => isFinite(a) && Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
-const ohneName = s => s.replace(/^\s*[a-zμσφ|]+(_?\d)?'*(\(x\))?\s*\|?\s*[=:]\s*/i, "");   // „f'(x) = …“, „x = …“, „|v| = …“
+const ohneName = s => s.replace(/^\s*([a-zμσφαβγ|]+(_?\d)?'*(\((x|-?[\d.,]+)\))?|[a-z]_?\d)\s*\|?\s*[=:≈]\s*/i, "").replace(/^\s*(≈|approx)\s*/i, "");
+function belegung(vs, k) { const b = {}; vs.forEach((v, j) => { b[v] = X_STELLEN[(k + 2 * j) % 5] + 0.37 * j; }); return b; }
 function koords(s) {                       // „S(1|2|3)“, „(1;2;3)“, „1 2 3“ → [Zahlen], Bezeichnung
   const m = s.trim().match(/^([A-Za-z](?:_?\d)?'?)?\s*\((.*)\)$/);
   const innen = m ? m[2] : s;
@@ -142,17 +291,64 @@ function oben(s) {                         // an ; trennen, aber nicht in Klamme
   for (const ch of s) { if (ch === "(") t++; if (ch === ")") t--; if (ch === ";" && t === 0) { out.push(akt); akt = ""; } else akt += ch; }
   out.push(akt); return out.map(x => x.trim()).filter(x => x);
 }
+function ohneEinheit(s, e) {
+  let x = s.trim();
+  const varianten = e ? [e, e.replace("²", "^2"), e.replace("³", "^3"), e.replace("²", "2"), e.replace("³", "3")] : [];
+  if (e === "°") varianten.push("grad", "deg");
+  for (const v of varianten) if (v && x.toLowerCase().endsWith(v.toLowerCase())) { x = x.slice(0, -v.length).trim(); break; }
+  return x;
+}
+const norm = s => String(s).replace(/[\s*·]/g, "").replace(/[−–]/g, "-").toLowerCase();
+function ggt(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; }
+// Form: bei Zahlen ohne Rechenzeichen nur eine Zahl annehmen; bei „vereinfache/kürze …“ keinen unveränderten Ausgangsterm
+function formOk(p, x) {
+  const m = String(p.m);
+  if (p.t === "zahl") {
+    if (/^-?\d+(,\d+)?$/.test(m)) return /^[-+−]?(\d+([.,]\d+)?|\d{1,3}(\.\d{3})+(,\d+)?)$/.test(x.replace(/[\s\u202f']/g, ""));
+    if (/^-?\d+\/\d+$/.test(m)) {
+      const f = x.replace(/\s/g, "").match(/^[-+−]?(\d+)\/(\d+)$/);
+      if (f) return p.f !== "kurz" || ggt(+f[1], +f[2]) === 1;
+      return /^[-+−]?\d+([.,]\d+)?$/.test(x.replace(/\s/g, ""));
+    }
+    return p.f !== "kurz" || norm(x).length <= norm(m).length + 2;
+  }
+  if (p.t === "term" && p.f === "kurz") {
+    const a = norm(x), b = norm(m);
+    if (a.length > b.length * 1.25 + 2) return false;
+    if (!b.includes("(") && a.includes("(")) return false;
+    if (b.includes("(") && !a.includes("(")) return false;
+  }
+  return true;
+}
+function zahlWert(p, s) {
+  let x = ohneEinheit(ohneName(s), p.e).replace(/[\s\u202f']/g, "");
+  if (!formOk(p, x)) return NaN;
+  if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(x) && Math.abs(p.w[0]) >= 1000) x = x.replace(/\./g, "");
+  return rechne(x, {});
+}
 // Prüft eine Eingabe gegen einen Teil der Regel (siehe pool/abi_regel.py)
 function pruefeTeil(p, roh) {
   const s = String(roh || "").trim();
   if (!s) return false;
-  if (p.t === "zahl") return gleich(rechne(ohneName(s), {}), p.w[0]);
+  if (p.t === "zahl") {
+    const v = zahlWert(p, s);
+    return gleich(v, p.w[0]) || (p.tol !== undefined && isFinite(v) && Math.abs(v - p.w[0]) <= p.tol * 1.0001 + 1e-9);
+  }
   if (p.t === "term") {
     const x = ohneName(s);
-    if (/=/.test(x)) return false;
-    const v = X_STELLEN.map(xv => rechne(x, {x: xv}));
+    if (/=/.test(x) || !formOk(p, x)) return false;
+    const vs = p.v || ["x"];
+    const v = X_STELLEN.map((_, k) => rechne(x, belegung(vs, k)));
     if (!v.every(isFinite)) return false;
     return p.c ? v.every((w, k) => gleich(w - v[0], p.w[k] - p.w[0])) : v.every((w, k) => gleich(w, p.w[k]));
+  }
+  if (p.t === "ungl") {
+    let x = s.replace(/≤|=</g, "<=").replace(/≥|=>/g, ">=").replace(/\s+/g, "").replace(/[−–]/g, "-");
+    let m = x.match(/^([a-z])(<=|>=|<|>)(.+)$/i), op, w;
+    if (m) { op = m[2]; w = rechne(m[3], {}); }
+    else if ((m = x.match(/^(.+?)(<=|>=|<|>)([a-z])$/i))) { op = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}[m[2]]; w = rechne(m[1], {}); }
+    else return false;
+    return op === p.op && gleich(w, p.w[0]);
   }
   if (p.t === "liste") {
     let t = oben(ohneName(s));
@@ -178,179 +374,341 @@ function pruefeTeil(p, roh) {
   }
   return false;
 }
-const BEISPIEL = {zahl: "exakt, z. B. 2/5, ln(3), 3√2 oder e^2", term: "Term in x, z. B. 3x^2 - 2e^(2x) + 1/x",
-  liste: "alle Lösungen, mit ; getrennt, z. B. -2; ln(3)", punkt: "z. B. (2|-1|3)", vektor: "Koordinaten mit ; getrennt, z. B. (3; -1; 2)",
-  punkte: "alle Punkte mit ; getrennt, z. B. H(-1|4); T(1|0)"};
-const TIPP = {zahl: "Exakt angeben – keine gerundeten Dezimalzahlen. Prüfe Vorzeichen und Kürzen.",
-  term: "Prüfe jede Regel einzeln: Vorzeichen, Hochzahlen, innere Ableitung bzw. Faktor beim Aufleiten.",
+function beispiel(p) {
+  if (p.t === "zahl") return p.e ? `Zahl – die Einheit (${p.e}) darfst du weglassen` + (p.tol ? ", gerundet wie in der Aufgabe" : "") :
+    p.tol ? "gerundet, z. B. 3,14" : /^-?\d+(,\d+)?$/.test(p.m) ? "eine Zahl, z. B. 12 oder 2,5" : "exakt, z. B. 2/5, ln(3), 3√2 oder e^2";
+  return {term: "Term, z. B. 3x^2 - 2e^(2x) + 1/x", liste: "alle Lösungen, mit ; getrennt, z. B. -2; 3", punkt: "z. B. (2|-1)",
+    vektor: "Koordinaten mit ; getrennt, z. B. (3; -1; 2)", punkte: "alle Punkte mit ; getrennt, z. B. H(-1|4); T(1|0)",
+    ungl: "z. B. x <= -7 oder x > 2,5"}[p.t] || "";
+}
+const TIPP = {zahl: "Prüfe Vorzeichen, Einheiten und das Kürzen. Exakte Werte nicht runden – es sei denn, die Aufgabe verlangt es.",
+  term: "Prüfe jede Regel einzeln: Vorzeichen, Hochzahlen, Klammern. Ist der Term so weit wie verlangt vereinfacht?",
   liste: "Hast du alle Lösungen? Beim Ausklammern oder Substituieren keine Lösung verlieren – und unmögliche verwerfen.",
   punkt: "Setze dein Ergebnis zur Probe ein. Reihenfolge der Koordinaten: x | y | z.",
-  vektor: "Komponentenweise rechnen, Vorzeichen prüfen.", punkte: "Zu jeder Stelle den y-Wert in f einsetzen, nicht in f'. Art des Punkts mit f'' prüfen.",
+  vektor: "Komponentenweise rechnen, Vorzeichen prüfen.", punkte: "Zu jeder Stelle den y-Wert in f einsetzen, nicht in f'. Art des Punkts prüfen.",
+  ungl: "Beim Multiplizieren oder Dividieren mit einer negativen Zahl dreht sich das Ungleichheitszeichen um.",
   wahl: "Lies die Aufgabe noch einmal und begründe für dich selbst."};
 
-// ---------------------------------------------------------------- Lernstand
-function karte(id) { return S.karten[id] || null; }
+// ======================================================================== Lernstand
 function ergebnisMerken(a, richtig) {
   const k = S.karten[a.id] || {f: 0, d: 0, n: 0, r: 0};
   k.n++; if (richtig) k.r++;
   k.f = richtig ? Math.min(5, Math.max(1, k.f) + 1) : 1;      // neu und richtig → Fach 2; falsch → Fach 1
   k.d = heute() + FAECHER[k.f];
-  k.k = a.k;
+  k.k = a.k; k.l = richtig ? 1 : 0;
   S.karten[a.id] = k;
+  const key = `${a.k}|${a.st}`, v = (S.verlauf[key] || []).concat(richtig ? 1 : 0).slice(-5);
+  S.verlauf[key] = v;
+  if (!S.tage.includes(heute())) S.tage.push(heute());
+  if (S.heute.d !== heute()) S.heute = {d: heute(), n: 0};
+  S.heute.n++;
+  const u = UT[a.k]; if (u) S.zuletzt = {thema: u.thema.id, ut: a.k};
 }
-function zielStand(kid) {                  // Quote im Kapitel und mittleres Fach
-  const ks = Object.values(S.karten).filter(k => k.k === kid);
-  const n = ks.reduce((s, k) => s + k.n, 0), r = ks.reduce((s, k) => s + k.r, 0);
-  const fach = ks.length ? ks.reduce((s, k) => s + k.f, 0) / ks.length : 0;
-  return {n, r, q: n ? r / n : null, fach, karten: ks.length};
+function sterne(uid, st) {
+  const v = S.verlauf[`${uid}|${st}`] || [];
+  if (!v.length) return 0;
+  const r = v.reduce((s, x) => s + x, 0), q = r / v.length;
+  if (v.length >= 3 && q >= 0.8) return 3;
+  if (q >= 0.6) return 2;
+  return r > 0 ? 1 : 0;
 }
-function ampel(z) { if (z.q === null) return ""; if (z.q >= 0.8 && z.fach >= 2.5) return "g"; if (z.q >= 0.5) return "y"; return "r"; }
+const versucht = (uid, st) => (S.verlauf[`${uid}|${st}`] || []).length > 0;
+const sternText = n => "★".repeat(n) + "☆".repeat(3 - n);
+function utProzent(uid) { let s = 0; for (let st = 1; st <= 3; st++) s += sterne(uid, st); return Math.round(100 * s / 9); }
+function themaProzent(t) { return t.ut.length ? Math.round(t.ut.reduce((s, u) => s + utProzent(u.id), 0) / t.ut.length) : 0; }
+function themaBegonnen(t) { return t.ut.some(u => [1, 2, 3].some(st => versucht(u.id, st))); }
+function klassenVon(t) { return t.kl[S.land] || t.kl._; }
+function themenFuer(k) { return KAT.themen.filter(t => klassenVon(t).includes(k)); }
+function kurztestBestanden(tid) { return S.tests.some(x => x.art === "kurztest" && x.ziel === tid && x.prozent >= 80); }
 function serie() {
   const tage = [...new Set(S.tage)].sort((a, b) => b - a);
   let n = 0, t = heute();
-  if (tage[0] !== t) t--;                   // heute noch nicht trainiert: Serie bis gestern zählt
+  if (tage[0] !== t) t--;
   for (const d of tage) { if (d === t) { n++; t--; } else if (d < t) break; }
   return n;
 }
+function noteVon(p) { return p >= 92 ? "1" : p >= 81 ? "2" : p >= 67 ? "3" : p >= 50 ? "4" : p >= 30 ? "5" : "6"; }
+const NP = [[95, 15], [90, 14], [85, 13], [80, 12], [75, 11], [70, 10], [65, 9], [60, 8], [55, 7], [50, 6], [45, 5], [40, 4], [33, 3], [27, 2], [20, 1]];
+function notenpunkte(p) { const e = NP.find(([g]) => p >= g); return e ? e[1] : 0; }
 
-// Tagesrunde: fällige Wiederholungen, eine Aufgabe zum schwächsten Lernziel, dann neue Aufgaben (Stufe aufsteigend)
-function rundeBauen(alle) {
-  const h = heute(), gewaehlt = [], nimm = a => { if (a && !gewaehlt.includes(a)) gewaehlt.push(a); };
-  alle.filter(a => karte(a.id) && karte(a.id).d <= h).sort((a, b) => karte(a.id).f - karte(b.id).f || karte(a.id).d - karte(b.id).d)
-    .slice(0, 6).forEach(nimm);
-  const kids = [...new Set(alle.map(a => a.k))];
-  const schwach = kids.map(k => [k, zielStand(k)]).filter(([, z]) => z.q !== null && z.q < 0.8).sort((a, b) => a[1].q - b[1].q)[0];
-  if (schwach) {                            // schwaches Lernziel: eine neue Aufgabe dazu (leichteste Stufe zuerst)
-    const frei = alle.filter(a => a.k === schwach[0] && !gewaehlt.includes(a) && !karte(a.id)).sort((a, b) => a.st - b.st);
-    nimm(frei[0]);
+// Auswahl: noch nie gesehen → fällig → Rest (früheste Wiederholung zuerst)
+function rang(a, h = heute()) { const k = S.karten[a.id]; if (!k) return 0; if (k.d <= h) return 1 + k.f / 10; return 2 + (k.d - h) / 1000; }
+function sortiert(liste) { return liste.map((a, i) => [a, i]).sort((x, y) => rang(x[0]) - rang(y[0]) || x[1] - y[1]).map(x => x[0]); }
+function passend(key, n, ohne = new Set(), nurAuto = false) {
+  const t = THEMEN[key], alle = aufgabenIn(key).filter(a => !ohne.has(a.id) && (!nurAuto || a.r.t !== "selbst"));
+  const ziele = [];
+  for (const u of t.ut) {
+    const st = [1, 2, 3].find(s => sterne(u.id, s) < 3);
+    if (st) ziele.push([u.id, st]);
+    if (ziele.length >= 3) break;
   }
-  const neue = alle.filter(a => !karte(a.id));
-  for (let runde = 0; gewaehlt.length < RUNDE && neue.length && runde < 50; runde++) {
-    for (const k of kids) {
-      if (gewaehlt.length >= RUNDE) break;
-      const z = zielStand(k), stufeMax = z.r >= 4 ? 3 : z.r >= 2 ? 2 : 1;
-      const a = neue.filter(x => x.k === k && x.st <= stufeMax && !gewaehlt.includes(x)).sort((x, y) => x.st - y.st)[0];
-      nimm(a);
-    }
-    if (!neue.some(x => !gewaehlt.includes(x))) break;
-  }
-  if (gewaehlt.length < RUNDE)              // alles gesehen: früheste Wiederholungen vorziehen
-    alle.filter(a => !gewaehlt.includes(a)).sort((a, b) => (karte(a.id) || {d: 0}).d - (karte(b.id) || {d: 0}).d).slice(0, RUNDE - gewaehlt.length).forEach(nimm);
-  return gewaehlt.slice(0, RUNDE);
+  if (!ziele.length) return sortiert(alle).slice(0, n);
+  const toepfe = ziele.map(([uid, st]) => sortiert(alle.filter(a => a.k === uid && a.st === st))
+    .concat(sortiert(alle.filter(a => a.k === uid && a.st === Math.min(3, st + 1) && st < 3))));
+  const aus = [];
+  while (aus.length < n && toepfe.some(x => x.length)) for (const tp of toepfe) { const a = tp.shift(); if (a && !aus.includes(a)) aus.push(a); if (aus.length >= n) break; }
+  if (aus.length < n) sortiert(alle.filter(a => !aus.includes(a))).slice(0, n - aus.length).forEach(a => aus.push(a));
+  return aus;
 }
+function fokusThema() {
+  const meine = themenFuer(S.klasse || "abi");
+  if (S.zuletzt && THEMEN[S.zuletzt.thema] && meine.includes(THEMEN[S.zuletzt.thema]) && themaProzent(THEMEN[S.zuletzt.thema]) < 100) return THEMEN[S.zuletzt.thema];
+  return meine.find(t => themaProzent(t) < 100) || meine[0] || KAT.themen[0];
+}
+function faellige() { const h = heute(); return Object.entries(S.karten).filter(([id, k]) => k.d <= h && dateiVon(id) && THEMEN[dateiVon(id)]).sort((a, b) => a[1].f - b[1].f || a[1].d - b[1].d).map(([id]) => id); }
 
-// ---------------------------------------------------------------- Seiten
-function kopf() { $("#zurueck").hidden = !R || R.ende; $("#serie").textContent = "🔥 " + serie(); $("#kopf").textContent = S.name ? `Abi-Trainer · ${S.name}` : "Abi-Trainer · Prüfungsteil A"; }
-function zeigeStart() {
-  kopf();
-  if (!S.name) {
-    main().innerHTML = `<section class="karte"><h1>Abi-Trainer Mathe</h1>
-      <p>Jeden Tag 10 kurze Aufgaben aus dem <b>Prüfungsteil A – ohne Taschenrechner</b>: Analysis, Stochastik, Geometrie.
-      Falsches kommt wieder, bis es sitzt.</p>
-      <p><label for="name"><b>Wie heißt du?</b></label><br><input id="name" class="text" maxlength="30" autocomplete="off" placeholder="Vorname"></p>
-      <p class="klein">Dein Name und dein Lernstand bleiben nur auf diesem Gerät.</p>
-      <p><button class="knopf" id="weiter">Weiter</button></p></section>`;
-    $("#weiter").onclick = () => { const n = $("#name").value.trim(); if (!n) { $("#name").focus(); return; } S.name = n; sichern(); zeigeStart(); };
-    return;
-  }
-  const g = [...GEBIETE, ["gemischt", "Gemischt"]];
-  const heuteFertig = S.runden.some(r => r.d === heute());
-  const letzte = S.runden[S.runden.length - 1];
-  const L = S.laufend, gName = id => ([...GEBIETE, ["gemischt", "Gemischt"]].find(x => x[0] === id) || ["", id])[1];
-  const pause = L ? `<section class="karte" id="pause"><h2>Angefangene Runde</h2>
-      <p>${ESC(gName(L.g))} · ${L.i} von ${L.ids.length} Aufgaben erledigt, ${L.r} davon richtig.</p>
-      <div class="fortschritt"><i style="width:${100 * L.i / L.ids.length}%"></i></div>
-      <p><button class="knopf" id="fortsetzen">${L.i < L.ids.length ? `Runde fortsetzen (Aufgabe ${L.i + 1} von ${L.ids.length})` : "Runde abschließen"}</button></p></section>` : "";
-  main().innerHTML = pause + `<section class="karte"><h1>Hallo ${ESC(S.name)}!</h1>
-      <p>${L ? "Oder du verwirfst die angefangene Runde und startest neu." : heuteFertig ? "Heute hast du schon trainiert – stark! Eine Extrarunde geht immer." : "Bereit für deine 10 Aufgaben?"}</p>
-      <div class="gebiete">${g.map(([id, t]) => `<button data-g="${id}" class="${S.gebiet === id ? "an" : ""}"><b>${t}</b><span class="klein">${id === "gemischt" ? "alle drei Gebiete" : "Prüfungsteil A"}</span></button>`).join("")}</div>
-      <p><button class="knopf${L ? " zweit" : ""}" id="los">${L ? "Neue Runde starten" : heuteFertig ? "Extrarunde starten" : "Heute trainieren"}</button></p></section>
-    <section class="karte"><div class="werte">
-      <div><b>${serie()}</b>Tage am Stück</div><div><b>${S.runden.length}</b>Runden</div>
-      <div><b>${letzte ? `${letzte.r}/${letzte.n}` : "–"}</b>letzte Runde</div></div></section>
-    <section class="karte" id="ziele"><h2>Deine Lernziele</h2><p class="klein">Lade ein Gebiet, um die Ampel zu sehen.</p></section>
-    <section class="karte"><h2>Gerät wechseln</h2><p class="klein">Mit dem Code nimmst du deinen Lernstand auf ein anderes Gerät mit.</p>
-      <div class="reihe"><button class="knopf zweit" id="export">Code anzeigen</button><button class="knopf zweit" id="import">Code eingeben</button></div><div id="codebox"></div></section>`;
-  main().querySelectorAll(".gebiete button").forEach(b => b.onclick = () => { S.gebiet = b.dataset.g; sichern(); zeigeStart(); });
-  $("#los").onclick = () => { S.laufend = null; sichern(); starteRunde(); };
-  if (L) $("#fortsetzen").onclick = () => fortsetzen();
-  $("#export").onclick = () => { $("#codebox").innerHTML = `<p><textarea id="code" readonly>${btoa(unescape(encodeURIComponent(JSON.stringify(S))))}</textarea></p>`; $("#code").select(); };
-  $("#import").onclick = () => {
-    $("#codebox").innerHTML = `<p><textarea id="code" placeholder="Code hier einfügen"></textarea></p><p><button class="knopf" id="codeok">Übernehmen</button></p><div class="meldung" id="codem"></div>`;
-    $("#codeok").onclick = () => {
-      try { const n = JSON.parse(decodeURIComponent(escape(atob($("#code").value.trim())))); if (!n || typeof n.karten !== "object") throw 0; S = Object.assign(neu(), n); sichern(); zeigeStart(); }
-      catch (e) { $("#codem").className = "meldung falsch"; $("#codem").textContent = "Der Code ist nicht gültig."; }
-    };
+// ======================================================================== Navigation
+let V = [{v: "heute"}];          // Seitenstapel; V[0] ist immer ein Reiter
+const akt = () => V[V.length - 1];
+function geh(v, p = {}) { V.push({v, p}); history.pushState({n: V.length}, ""); zeige(); }
+function reiter(t) { V = [{v: t}]; history.pushState({n: 1}, ""); zeige(); }
+function zurueck() {
+  tastaturZu();
+  if (R && !R.ende) { pausieren(); return true; }
+  if (R && R.ende) { R = null; window.R = null; zeige(); return true; }
+  if (V.length > 1) { V.pop(); zeige(); return true; }
+  if (V[0].v !== "heute") { V = [{v: "heute"}]; zeige(); return true; }
+  return false;
+}
+window.abiZurueck = zurueck;       // Android-App: Zurück-Taste (true = App hat selbst zurückgeblättert)
+window.addEventListener("popstate", () => { zurueck(); });
+function kopf(titel, zurueckSichtbar) {
+  $("#kopf").textContent = titel;
+  $("#zurueck").hidden = !zurueckSichtbar;
+  $("#serie").textContent = "🔥 " + serie();
+}
+function nav(an) {
+  document.body.classList.toggle("sitzung", !!(R && !R.ende) || akt().v === "stil");
+  $$("#leiste button").forEach(b => b.classList.toggle("an", b.dataset.tab === an));
+}
+function zeige() {
+  uhrStopp();
+  if (!S.name || !S.klasse) return seiteStart();
+  if (R) return R.ende ? null : zeigeAufgabe();
+  const t = akt(), f = SEITEN[t.v] || SEITEN.heute;
+  nav(V[0].v);
+  f(t.p || {});
+  window.scrollTo(0, 0);
+}
+function laedt() { main().innerHTML = `<section class="karte"><p>Wird geladen …</p></section>`; }
+function fehlerZeigen(e) { main().innerHTML = `<section class="karte"><p class="meldung falsch">${ESC(e.message || e)}</p><p><button class="knopf zweit" onclick="zurueck()">Zurück</button></p></section>`; }
+const ring = (p, inhalt) => `<span class="ring" style="--p:${p}"><span>${inhalt === undefined ? p + "%" : inhalt}</span></span>`;
+
+// ======================================================================== Erster Start
+function seiteStart() {
+  kopf("Abi-Trainer Mathe", false); nav("");
+  document.body.classList.add("sitzung");
+  const kl = S.klasse || "";
+  main().innerHTML = `<section class="karte"><h1>Willkommen!</h1>
+    <p>Mathe üben von <b>Klasse 5 bis zum Abitur</b>: kurze Aufgaben mit Sofort-Korrektur, Lösungswegen Schritt für Schritt,
+    Kurztests, Klassenarbeiten und Aufgaben im Abi-Stil.</p>
+    <div class="feld"><label for="name">Wie heißt du?</label><input id="name" class="text" maxlength="30" autocomplete="off" placeholder="Vorname" value="${ESC(S.name)}"></div>
+    <div class="feld"><label>In welcher Klasse bist du?</label><div class="chips" id="kl">${KAT.klassen.map(k => `<button data-k="${k.id}" class="${kl === k.id ? "an" : ""}">${ESC(k.titel)}</button>`).join("")}</div></div>
+    <div class="feld"><label for="land">Bundesland <span class="klein">(ordnet die Themen den Klassen zu)</span></label>
+      <select id="land" class="text">${KAT.laender.map(l => `<option value="${l.id}" ${S.land === l.id ? "selected" : ""}>${ESC(l.titel)}</option>`).join("")}</select></div>
+    <p class="klein">Name und Lernstand bleiben nur auf diesem Gerät. Kein Konto, keine Werbung.</p>
+    <div class="meldung falsch" id="m"></div>
+    <p><button class="knopf voll" id="los">Los geht's</button></p></section>`;
+  let wahl = kl;
+  $$("#kl button").forEach(b => b.onclick = () => { wahl = b.dataset.k; $$("#kl button").forEach(x => x.classList.toggle("an", x === b)); });
+  $("#los").onclick = () => {
+    const n = $("#name").value.trim();
+    if (!n) { $("#m").textContent = "Bitte gib deinen Namen ein."; return $("#name").focus(); }
+    if (!wahl) { $("#m").textContent = "Bitte wähle deine Klasse."; return; }
+    S.name = n; S.klasse = wahl; S.land = $("#land").value; sichern();
+    document.body.classList.remove("sitzung");
+    V = [{v: "heute"}]; zeige();
   };
-  // Ampel nachladen; wer schon weitergetippt hat, hat keine Übersicht mehr (#ziele fehlt) – dann nichts tun
-  aufgabenVon(S.gebiet).then(() => { const el = $("#ziele"); if (el) zieleZeigen(el); })
-    .catch(e => { const el = $("#ziele"); if (el) el.innerHTML = `<p class="meldung falsch">${ESC(e.message)}</p>`; });
-}
-function zieleZeigen(el, g = S.gebiet) {
-  const ks = kapitelVon(g);
-  el.innerHTML = `<h2>Deine Lernziele</h2>` + ks.map(k => {
-    const z = zielStand(k.id), a = ampel(z);
-    const tx = k.ziel.b ? `<div class="bild">${k.ziel.b}</div>` : ESC(k.ziel.t);
-    return `<div class="ziel" data-k="${k.id}"><span class="ampel ${a}" title="${a === "g" ? "sitzt" : a === "y" ? "fast" : a === "r" ? "üben" : "noch offen"}"></span>
-      <div class="tx"><b>${ESC(k.kurz)}</b><div class="klein">${tx}</div></div><span class="q">${z.n ? `${z.r}/${z.n}` : "–"}</span></div>`;
-  }).join("");
 }
 
-let R = null;                              // laufende Runde (S.laufend hält sie über Pausen und Neuladen hinweg fest)
-function sekunden() { return Math.round((Date.now() - R.start) / 1000); }
-function laufendMerken() {                 // i = nächste offene Aufgabe; Zeit zählt nur, solange geübt wird
-  S.laufend = {g: R.g, ids: R.aufgaben.map(a => a.id), i: R.i + (R.erledigt ? 1 : 0), r: R.richtig, sek: sekunden()};
+// ======================================================================== Reiter „Heute“
+const SEITEN = {};
+SEITEN.heute = () => {
+  kopf(`Hallo ${S.name}!`, false);
+  const L = S.laufend, faellig = faellige().length, fokus = fokusThema();
+  const n = S.heute.d === heute() ? S.heute.n : 0, ziel = 10;
+  const abi = S.klasse === "abi" || S.klasse === "ober";
+  const tageBisAbi = S.abiDatum ? Math.ceil((new Date(S.abiDatum) - new Date()) / 86400000) : null;
+  const schwach = KAT.themen.filter(t => themaBegonnen(t) && themaProzent(t) < 60 && t !== fokus).sort((a, b) => themaProzent(a) - themaProzent(b))[0];
+  main().innerHTML = (L ? `<section class="karte"><div class="zwischen"><div><h2 style="margin:0">Weiter, wo du warst</h2>
+      <div class="klein">${ESC(L.titel)} · Aufgabe ${Math.min(L.i + 1, L.ids.length)} von ${L.ids.length}</div></div>${ring(Math.round(100 * L.i / L.ids.length))}</div>
+      <p><button class="knopf voll" id="fortsetzen">▶ Fortsetzen</button></p></section>` : "") +
+    `<section class="karte"><div class="zwischen"><div><h2 style="margin:0">Tagesrunde</h2>
+      <div class="klein">${n >= ziel ? "Tagesziel geschafft – stark!" : `Heute ${n} von ${ziel} Aufgaben`} · 🔥 ${serie()} Tage am Stück</div></div>${ring(Math.min(100, Math.round(100 * n / ziel)), `${Math.min(n, 99)}`)}</div>
+      <p class="klein">${faellig ? `${faellig} Wiederholung${faellig === 1 ? "" : "en"} fällig, dazu Neues aus „${ESC(fokus.titel)}“.` : `10 Aufgaben aus „${ESC(fokus.titel)}“ – passend zu deinem Stand.`}</p>
+      <p><button class="knopf voll ${L ? "zweit" : ""}" id="runde">${n ? "Noch eine Runde" : "Tagesrunde starten"}</button></p></section>` +
+    (abi && tageBisAbi !== null && tageBisAbi >= 0 ? `<section class="karte"><div class="zwischen"><div><h2 style="margin:0">Noch ${tageBisAbi} Tage bis zum Abi</h2><div class="klein">Dein Fahrplan zeigt, was diese Woche dran ist.</div></div><button class="knopf zweit klein" id="fahrplan">Fahrplan</button></div></section>` : "") +
+    `<section class="karte"><h2>Weiterlernen</h2><ul class="liste">
+      <li><button class="zeile" data-thema="${fokus.id}">${ring(themaProzent(fokus))}<div class="tx"><b>${ESC(fokus.titel)}</b><div class="klein">${ESC(klasseTitel(klassenVon(fokus).includes(S.klasse) ? S.klasse : klassenVon(fokus)[0]))} · dein aktuelles Thema</div></div><span class="pfeil">›</span></button></li>
+      ${schwach ? `<li><button class="zeile" data-thema="${schwach.id}">${ring(themaProzent(schwach))}<div class="tx"><b>${ESC(schwach.titel)}</b><div class="klein">Dein schwächstes Thema – kurz wiederholen?</div></div><span class="pfeil">›</span></button></li>` : ""}
+      ${abi ? `<li><button class="zeile" id="abistil"><span class="ring" style="--p:0"><span>✍️</span></span><div class="tx"><b>Abi-Stil-Aufgaben</b><div class="klein">komplett mit Lösungen und Punkteverteilung</div></div><span class="pfeil">›</span></button></li>` : ""}
+      ${!Object.keys(S.karten).length ? `<li><button class="zeile" id="lueckencheck"><span class="ring" style="--p:0"><span>🔎</span></span><div class="tx"><b>Lückencheck</b><div class="klein">15 Aufgaben – danach weißt du, wo du stehst</div></div><span class="pfeil">›</span></button></li>` : ""}
+    </ul></section>`;
+  if (L) $("#fortsetzen").onclick = fortsetzen;
+  $("#runde").onclick = tagesrunde;
+  if ($("#fahrplan")) $("#fahrplan").onclick = () => geh("fahrplan");
+  if ($("#abistil")) $("#abistil").onclick = () => geh("stilliste");
+  if ($("#lueckencheck")) $("#lueckencheck").onclick = () => lueckencheck(S.klasse);
+  $$("[data-thema]").forEach(b => b.onclick = () => geh("thema", {id: b.dataset.thema}));
+};
+async function tagesrunde() {
+  laedt();
+  try {
+    const due = faellige().slice(0, 6);
+    let fokus = [fokusThema()];
+    if (fokus[0].id.startsWith("abi_")) fokus = KAT.themen.filter(t => t.id.startsWith("abi_"));
+    await ladeFuer(due.concat(fokus.map(t => t.id + "-")));
+    await Promise.all(fokus.map(t => datei(t.id)));
+    const ids = due.filter(id => AUFG[id]);
+    const ohne = new Set(ids);
+    let k = 0;
+    while (ids.length < RUNDE && k < 3) {
+      for (const t of fokus) passend(t.id, Math.ceil((RUNDE - ids.length) / fokus.length), ohne).forEach(a => { if (ids.length < RUNDE && !ohne.has(a.id)) { ids.push(a.id); ohne.add(a.id); } });
+      k++;
+    }
+    starteSitzung({art: "tagesrunde", titel: "Tagesrunde", ids});
+  } catch (e) { fehlerZeigen(e); }
+}
+
+// ======================================================================== Reiter „Themen“
+SEITEN.themen = p => {
+  const k = p.klasse || S.klasse;
+  kopf("Themen", false);
+  const liste = themenFuer(k);
+  main().innerHTML = `<div class="chips" id="kl">${KAT.klassen.map(x => `<button data-k="${x.id}" class="${x.id === k ? "an" : ""}">${ESC(x.titel)}</button>`).join("")}</div>
+    <p><input class="text" id="suche" placeholder="🔍 Thema suchen, z. B. Pythagoras" autocomplete="off"></p>
+    <div class="kacheln" id="kacheln"></div>`;
+  const zeichne = q => {
+    const t = (q ? KAT.themen.filter(x => (x.titel + " " + x.ut.map(u => u.titel).join(" ")).toLowerCase().includes(q.toLowerCase())) : liste);
+    $("#kacheln").innerHTML = t.length ? t.map(x => `<button class="kachel" data-id="${x.id}">${kurztestBestanden(x.id) ? `<span class="abz">✓ Test</span>` : ""}
+      ${ring(themaProzent(x))}<b>${ESC(x.titel)}</b><span class="klein">${q ? ESC(klassenVon(x).map(klasseTitel).join(", ")) + " · " : ""}${x.ut.length} Unterthemen</span></button>`).join("")
+      : `<p class="leer">Kein Thema gefunden.</p>`;
+    $$("#kacheln .kachel").forEach(b => b.onclick = () => geh("thema", {id: b.dataset.id}));
+  };
+  zeichne("");
+  $("#suche").oninput = e => zeichne(e.target.value.trim());
+  $$("#kl button").forEach(b => b.onclick = () => { V[0] = {v: "themen", p: {klasse: b.dataset.k}}; zeige(); });
+};
+SEITEN.thema = p => {
+  const t = THEMEN[p.id];
+  if (!t) return zurueck();
+  kopf(t.titel, true);
+  const nurAuto = aufgabenIn(t.id).length ? aufgabenIn(t.id).filter(a => a.r.t !== "selbst").length : null;
+  main().innerHTML = `<section class="karte"><div class="zwischen"><div><h1 style="margin:0">${ESC(t.titel)}</h1>
+      <div class="klein">${ESC(klassenVon(t).map(klasseTitel).join(", "))} · ${t.n} Aufgaben${kurztestBestanden(t.id) ? " · ✓ Kurztest bestanden" : ""}</div></div>${ring(themaProzent(t))}</div>
+      <div class="reihe" style="margin-top:12px"><button class="knopf" id="passend">▶ Für mich passend üben</button>
+      <button class="knopf zweit" id="test">📝 Kurztest</button><button class="knopf zweit" id="merk">📄 Merkzettel</button></div></section>
+    <section class="karte">${t.ut.map(u => `<div class="ut"><b>${ESC(u.titel)}</b>${u.ziel ? `<div class="klein">${ESC(u.ziel)}</div>` : ""}
+      <div class="stufen">${[1, 2, 3].map(st => {
+        const zu = st > 1 && !versucht(u.id, st - 1) && sterne(u.id, st - 1) === 0;
+        return `<button class="s${st}${zu ? " zu" : ""}" data-ut="${u.id}" data-st="${st}" title="${zu ? "Tipp: erst die leichtere Stufe üben" : ""}">${zu ? "🔒 " : ""}${STUFEN[st]}<span class="st">${sternText(sterne(u.id, st))}</span></button>`;
+      }).join("")}</div></div>`).join("")}</section>`;
+  $("#passend").onclick = async () => { laedt(); try { await datei(t.id); starteSitzung({art: "passend", titel: t.titel, ids: passend(t.id, RUNDE).map(a => a.id)}); } catch (e) { fehlerZeigen(e); } };
+  $("#test").onclick = () => kurztest(t.id);
+  $("#merk").onclick = () => geh("merk", {id: t.id});
+  $$(".stufen button").forEach(b => b.onclick = async () => {
+    laedt();
+    try {
+      await datei(t.id);
+      const ids = sortiert(aufgabenIn(t.id).filter(a => a.k === b.dataset.ut && a.st === +b.dataset.st)).slice(0, 8).map(a => a.id);
+      starteSitzung({art: "uebung", titel: `${UT[b.dataset.ut].titel} · ${STUFEN[+b.dataset.st]}`, ids});
+    } catch (e) { fehlerZeigen(e); }
+  });
+  void nurAuto;
+};
+SEITEN.merk = async p => {
+  const t = THEMEN[p.id];
+  kopf(`Merkzettel · ${t.titel}`, true);
+  laedt();
+  try {
+    const d = await datei(t.id);
+    if (akt().v !== "merk") return;
+    const teile = t.ut.map(u => {
+      const m = d.merk && d.merk[u.id], z = d.ziele && d.ziele[u.id];
+      return `<section class="karte"><h2>${ESC(u.titel)}</h2>${z ? `<div class="bild klein">${z}</div>` : u.ziel ? `<p class="klein">${ESC(u.ziel)}</p>` : ""}
+        ${m ? `<div class="bild" style="margin-top:8px">${m}</div>` : `<p class="klein">Zu diesem Unterthema gibt es keinen Merkkasten – schau dir die Lösungswege an.</p>`}</section>`;
+    });
+    main().innerHTML = teile.join("");
+  } catch (e) { fehlerZeigen(e); }
+};
+
+// ======================================================================== Übungs- und Testsitzung
+let R = null;
+function sekunden() { return R ? Math.round((Date.now() - R.start) / 1000) : 0; }
+function laufendMerken() {
+  S.laufend = {art: R.art, titel: R.titel, ids: R.aufgaben.map(a => a.id), i: R.i + (R.erledigt ? 1 : 0), r: R.richtig, sek: sekunden(),
+    test: R.test, zeit: R.zeit || 0, erg: R.erg, ziel: R.ziel || null};
   sichern();
 }
-async function starteRunde() {
-  main().innerHTML = `<section class="karte"><p>Aufgaben werden geladen …</p></section>`;
-  const g = S.gebiet, alle = await aufgabenVon(g);
-  R = {g, aufgaben: rundeBauen(alle), i: 0, richtig: 0, start: Date.now(), versuch: 0, erledigt: false};
-  window.R = R;
-  laufendMerken(); kopf();
-  zeigeAufgabe();
+async function starteSitzung(cfg) {
+  laedt();
+  try {
+    await ladeFuer(cfg.ids);
+    const aufgaben = cfg.ids.map(id => AUFG[id]).filter(Boolean);
+    if (!aufgaben.length) throw new Error("Hier gibt es gerade keine passenden Aufgaben.");
+    R = Object.assign({erg: [], test: false, zeit: 0}, cfg, {aufgaben, i: 0, richtig: 0, start: Date.now(), versuch: 0, erledigt: false});
+    window.R = R;
+    laufendMerken();
+    history.pushState({n: V.length + 1}, "");
+    zeigeAufgabe();
+  } catch (e) { fehlerZeigen(e); }
 }
 async function fortsetzen() {
   const L = S.laufend;
-  main().innerHTML = `<section class="karte"><p>Aufgaben werden geladen …</p></section>`;
-  const alle = await aufgabenVon(L.g), nachId = new Map(alle.map(a => [a.id, a]));
-  const aufgaben = L.ids.map(id => nachId.get(id)).filter(Boolean);
-  if (!aufgaben.length) { S.laufend = null; sichern(); return zeigeStart(); }
-  const offen = L.ids.slice(L.i).filter(id => nachId.has(id)).length;   // falls der Pool sich geändert hat
-  R = {g: L.g, aufgaben, i: aufgaben.length - offen, richtig: L.r, start: Date.now() - L.sek * 1000, versuch: 0, erledigt: false};
-  window.R = R;
-  kopf();
-  if (R.i < R.aufgaben.length) zeigeAufgabe(); else zeigeErgebnis();
+  laedt();
+  try {
+    await ladeFuer(L.ids);
+    const aufgaben = L.ids.map(id => AUFG[id]).filter(Boolean);
+    if (!aufgaben.length) { S.laufend = null; sichern(); return zeige(); }
+    const offen = L.ids.slice(L.i).filter(id => AUFG[id]).length;
+    R = {art: L.art, titel: L.titel, aufgaben, i: aufgaben.length - offen, richtig: L.r, start: Date.now() - L.sek * 1000, versuch: 0,
+      erledigt: false, test: !!L.test, zeit: L.zeit || 0, erg: L.erg || [], ziel: L.ziel};
+    window.R = R;
+    history.pushState({n: V.length + 1}, "");
+    if (R.i < R.aufgaben.length) zeigeAufgabe(); else zeigeErgebnis();
+  } catch (e) { fehlerZeigen(e); }
 }
-function pausieren() {                     // zurück zur Übersicht, die Runde bleibt gespeichert
-  if (!R || R.ende) return;
-  laufendMerken();
-  R = null; window.R = null;
-  zeigeStart();
+function pausieren() { if (!R || R.ende) return; laufendMerken(); R = null; window.R = null; zeige(); }
+let UHR = null;
+function uhrStopp() { if (UHR) clearInterval(UHR); UHR = null; $("#uhr").hidden = true; }
+function uhrStart(rest) {             // rest(): Sekunden, die angezeigt werden sollen
+  uhrStopp();
+  const el = $("#uhr"); el.hidden = false;
+  const tick = () => { const s = rest(); el.textContent = "⏱ " + mmss(s); el.classList.toggle("rot", s < 0); };
+  tick(); UHR = setInterval(tick, 1000);
 }
 function zeigeAufgabe() {
   const a = R.aufgaben[R.i], r = a.r;
   R.versuch = 0; R.erledigt = false;
-  const kap = kapitelVon(R.g).find(k => k.id === a.k) || {kurz: ""};
-  let eingabe = "";
+  kopf(R.titel, true); nav("");
+  document.body.classList.add("sitzung");
+  if (R.test) uhrStart(() => R.zeit ? R.zeit - sekunden() : sekunden()); else uhrStopp();
+  const u = UT[a.k] || {titel: ""};
+  const gemerkt = S.merken.includes(a.id);
+  let eingabe;
   if (r.t === "teile") eingabe = r.teile.map((p, j) => `<div class="feld"><label for="f${j}">${ESC(p.l)}</label>
-      <input id="f${j}" class="text eingabe" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text">
-      <div class="hinweis">${ESC(BEISPIEL[p.t])}</div></div>`).join("") + `<p><button class="knopf" id="pruefen">Prüfen</button></p>`;
+      <input id="f${j}" class="text eingabe" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="${tastaturAn() ? "none" : "text"}">
+      <div class="hinweis">${ESC(beispiel(p))}</div></div>`).join("") + `<p><button class="knopf" id="pruefen">${R.test ? "Antwort speichern" : "Prüfen"}</button></p>`;
   else if (r.t === "wahl") eingabe = `<div class="wahl">${r.o.map((o, j) => `<button data-j="${j}">${ESC(o)}</button>`).join("")}</div>`;
   else eingabe = `<p class="klein">Diese Aufgabe kontrollierst du selbst: Rechne auf Papier und vergleiche dann mit dem Lösungsweg.</p>
       <p><button class="knopf" id="zeigen">Lösungsweg zeigen</button></p>`;
   main().innerHTML = `<section class="karte">
-      <div class="reihe klein" style="justify-content:space-between"><span>Aufgabe ${R.i + 1} von ${R.aufgaben.length} · ${ESC(kap.kurz)}</span>
-        <span class="stufe s${a.st}">${["", "EINFACH", "MITTEL", "SCHWER"][a.st]}</span></div>
+      <div class="zwischen klein"><span>Aufgabe ${R.i + 1} von ${R.aufgaben.length} · ${ESC(u.titel)}</span>
+        <span>${R.test ? `<span class="be">${a.p} P.</span> ` : ""}<span class="stufe s${a.st}b">${STUFEN[a.st].toUpperCase()}</span></span></div>
       <div class="fortschritt"><i style="width:${100 * R.i / R.aufgaben.length}%"></i></div>
       <div class="bild" style="margin-top:10px">${a.bild}</div></section>
-    <section class="karte" id="antwort">${eingabe}<div class="meldung" id="meldung"></div><div id="nach"></div></section>`;
+    <section class="karte" id="antwort">${eingabe}<div class="meldung" id="meldung"></div><div id="nach"></div></section>
+    <p class="reihe"><button class="knopf zweit klein" id="merken">${gemerkt ? "🔖 Gemerkt" : "🔖 Merken"}</button>
+      <button class="knopf zweit klein" id="pause">⏸ Pause</button></p>`;
+  $("#merken").onclick = () => { const i = S.merken.indexOf(a.id); if (i < 0) S.merken.push(a.id); else S.merken.splice(i, 1); sichern(); $("#merken").textContent = i < 0 ? "🔖 Gemerkt" : "🔖 Merken"; };
+  $("#pause").onclick = pausieren;
   if (r.t === "teile") {
-    $("#pruefen").onclick = pruefen;
-    main().querySelectorAll(".eingabe").forEach(f => f.onkeydown = e => { if (e.key === "Enter") pruefen(); });
-    $("#f0").focus({preventScroll: true});
-  } else if (r.t === "wahl") main().querySelectorAll(".wahl button").forEach(b => b.onclick = () => pruefen(+b.dataset.j));
+    $("#pruefen").onclick = () => pruefen();
+    $$(".eingabe").forEach(f => { f.onkeydown = e => { if (e.key === "Enter") pruefen(); }; f.onfocus = () => tastaturAuf(f); });
+    if (!tastaturAn()) $("#f0").focus({preventScroll: true}); else tastaturAuf($("#f0"));
+  } else if (r.t === "wahl") $$(".wahl button").forEach(b => b.onclick = () => pruefen(+b.dataset.j));
   else $("#zeigen").onclick = () => {
+    tastaturZu();
     $("#zeigen").remove();
     $("#nach").innerHTML = `<div class="weg"><b>Lösungsweg</b><div class="bild">${a.weg}</div></div>
       <p>Hattest du es richtig?</p><div class="reihe"><button class="knopf gruen" id="ja">Ja, richtig</button><button class="knopf rot" id="nein">Nein</button></div>`;
@@ -368,71 +726,487 @@ function pruefen(wahl) {
     if (werte.some(v => !v.trim())) { m.className = "meldung falsch"; m.textContent = "Bitte alle Felder ausfüllen."; return; }
     ok = r.teile.every((p, j) => pruefeTeil(p, werte[j]));
   }
+  if (R.test) { R.erg.push({id: a.id, ok, p: ok ? a.p : 0, max: a.p, a: r.t === "wahl" ? r.o[wahl] : r.teile.map((p, j) => $("#f" + j).value).join(" | ")}); return fertig(ok, true); }
   R.versuch++;
-  if (ok) { m.className = "meldung ok"; m.textContent = R.versuch === 1 ? "Richtig!" : "Richtig – im zweiten Versuch."; fertig(R.versuch === 1, true); return; }
+  if (ok) { m.className = "meldung ok"; m.textContent = R.versuch === 1 ? "Richtig! ✓" : "Richtig – im zweiten Versuch."; fertig(R.versuch === 1); return; }
   if (R.versuch === 1) {
     m.className = "meldung falsch"; m.textContent = "Noch nicht richtig – ein Versuch noch.";
     const art = r.t === "wahl" ? "wahl" : r.teile.find((p, j) => !pruefeTeil(p, $("#f" + j).value)).t;
-    $("#nach").innerHTML = `<div class="tipp">💡 ${ESC(TIPP[art])}</div>`;
-    if (r.t === "wahl") main().querySelectorAll(".wahl button")[wahl].disabled = true;
+    $("#nach").innerHTML = `<div class="tipp">💡 ${ESC(TIPP[art] || TIPP.zahl)}</div>`;
+    if (r.t === "wahl") $$(".wahl button")[wahl].disabled = true;
     return;
   }
   m.className = "meldung falsch"; m.textContent = "Leider falsch. So geht es:";
   fertig(false, false, true);
 }
-function fertig(richtig, korrekt, wegZeigen) {
+function fertig(richtig, still, wegZeigen) {
+  tastaturZu();
   R.erledigt = true;
   const a = R.aufgaben[R.i];
   ergebnisMerken(a, richtig);
   if (richtig) R.richtig++;
   laufendMerken();
-  main().querySelectorAll("#antwort input, #antwort .wahl button, #pruefen").forEach(e => e.disabled = true);
+  $$("#antwort input, #antwort .wahl button, #pruefen").forEach(e => e.disabled = true);
   const n = $("#nach"), WEG = `<div class="weg"><b>Lösungsweg</b><div class="bild">${a.weg}</div></div>`;
   let h;
-  if (n.querySelector(".weg")) {                    // Selbstkontrolle: Weg steht schon da, Ja/Nein-Knöpfe weg
-    n.querySelectorAll(".reihe, p").forEach(e => e.remove());
-    h = n.innerHTML;
-  } else {
+  if (still) h = `<p class="klein">Antwort gespeichert. Die Auswertung kommt am Ende.</p>`;
+  else if (n.querySelector(".weg")) { n.querySelectorAll(".reihe, p").forEach(e => e.remove()); h = n.innerHTML; }
+  else {
     const tipp = n.querySelector(".tipp");
-    h = (tipp ? tipp.outerHTML : "") + (wegZeigen ? WEG
-      : `<p><button class="knopf zweit" id="wegknopf">Lösungsweg ansehen</button></p><div id="wegplatz"></div>`);
+    h = (tipp ? tipp.outerHTML : "") + (wegZeigen ? WEG : `<p><button class="knopf zweit" id="wegknopf">Lösungsweg ansehen</button></p><div id="wegplatz"></div>`);
   }
-  n.innerHTML = h + `<p><button class="knopf" id="weiter">${R.i + 1 < R.aufgaben.length ? "Nächste Aufgabe" : "Runde beenden"}</button></p>`;
+  n.innerHTML = h + `<p><button class="knopf" id="weiter">${R.i + 1 < R.aufgaben.length ? "Nächste Aufgabe" : R.test ? "Abgeben und auswerten" : "Runde beenden"}</button></p>`;
   if ($("#wegknopf")) $("#wegknopf").onclick = () => { $("#wegknopf").remove(); $("#wegplatz").innerHTML = WEG; };
   $("#weiter").onclick = () => { R.i++; if (R.i < R.aufgaben.length) zeigeAufgabe(); else zeigeErgebnis(); };
   $("#weiter").focus({preventScroll: true});
 }
 function zeigeErgebnis() {
-  const sek = sekunden(), g = R.g;
-  S.runden.push({d: heute(), r: R.richtig, n: R.aufgaben.length, s: sek, g});
-  if (!S.tage.includes(heute())) S.tage.push(heute());
+  uhrStopp(); tastaturZu();
+  const sek = sekunden();
   S.laufend = null; R.ende = true;
-  sichern(); kopf();
-  const lob = R.richtig >= 9 ? "Hervorragend!" : R.richtig >= 7 ? "Sehr gut!" : R.richtig >= 5 ? "Gut gemacht – dranbleiben!" : "Jede Runde zählt – die Fehler kommen wieder, bis sie sitzen.";
-  main().innerHTML = `<section class="karte" style="text-align:center"><h1>${lob}</h1>
-      <div class="werte"><div><b>${R.richtig}/${R.aufgaben.length}</b>richtig</div><div><b>${Math.floor(sek / 60)}:${String(sek % 60).padStart(2, "0")}</b>Minuten</div><div><b>${serie()}</b>Tage am Stück</div></div>
-      <p class="klein">Falsche Aufgaben kommen morgen wieder, richtige erst in ein paar Tagen.</p>
-      <p><button class="knopf" id="start">Zur Übersicht</button></p></section>
-    <section class="karte" id="ziele"></section>`;
-  zieleZeigen($("#ziele"), g);
-  $("#start").onclick = () => { R = null; window.R = null; zeigeStart(); };
+  document.body.classList.remove("sitzung");
+  kopf(R.titel, true); nav(V[0].v);
+  let html;
+  if (R.test) {
+    const pkt = R.erg.reduce((s, e) => s + e.p, 0), max = R.erg.reduce((s, e) => s + e.max, 0) || 1, pr = Math.round(100 * pkt / max);
+    S.tests.push({art: R.art, titel: R.titel, ziel: R.ziel || null, d: heute(), punkte: pkt, max, prozent: pr, sek});
+    const abz = R.art === "kurztest" && pr >= 80;
+    html = `<section class="karte" style="text-align:center"><h1>${pr >= 80 ? "Stark!" : pr >= 50 ? "Gut gemacht!" : "Dranbleiben!"}</h1>
+      <div class="werte"><div><b>${pkt}/${max}</b>Punkte</div><div><b>${pr} %</b>${R.art === "lueckencheck" ? "richtig" : `Note ${noteVon(pr)}*`}</div><div><b>${mmss(sek)}</b>Minuten</div></div>
+      ${abz ? `<p class="ok">✓ Kurztest bestanden – das Thema bekommt ein Abzeichen.</p>` : ""}
+      <p class="klein">${R.art === "lueckencheck" ? "Unten siehst du, welche Themen du wiederholen solltest." : "* Richtwert nach üblicher Notentabelle – an deiner Schule kann sie anders sein."}</p></section>
+      <section class="karte"><h2>Lösungen und Punkteverteilung</h2><table class="tab"><tr><th>Nr.</th><th>Unterthema</th><th>Punkte</th><th></th></tr>
+      ${R.erg.map((e, i) => { const a = AUFG[e.id], u = UT[a.k] || {titel: ""}; return `<tr><td>${i + 1}</td><td>${ESC(u.titel)}<div class="klein">Deine Antwort: ${ESC(e.a || "–")}</div><div id="w${i}"></div></td>
+        <td class="${e.ok ? "ok" : "nein"}">${e.p}/${e.max} ${e.ok ? "✓" : "✗"}</td><td><button class="knopf zweit klein" data-w="${i}">Weg</button></td></tr>`; }).join("")}</table></section>`;
+    if (R.art === "lueckencheck") {
+      const luecken = [...new Set(R.erg.filter(e => !e.ok).map(e => UT[AUFG[e.id].k].thema.id))];
+      html += `<section class="karte"><h2>Empfehlung</h2>${luecken.length ? `<ul class="liste">${luecken.map(id => `<li><button class="zeile" data-thema="${id}">${ring(themaProzent(THEMEN[id]))}<div class="tx"><b>${ESC(THEMEN[id].titel)}</b><div class="klein">wiederholen</div></div><span class="pfeil">›</span></button></li>`).join("")}</ul>` : `<p>Keine Lücken gefunden – weiter mit den Themen deiner Klasse!</p>`}</section>`;
+    }
+  } else {
+    if (R.art === "tagesrunde") S.runden.push({d: heute(), r: R.richtig, n: R.aufgaben.length, s: sek});
+    const lob = R.richtig >= 0.9 * R.aufgaben.length ? "Hervorragend!" : R.richtig >= 0.7 * R.aufgaben.length ? "Sehr gut!" : R.richtig >= 0.5 * R.aufgaben.length ? "Gut gemacht – dranbleiben!" : "Jede Runde zählt – Fehler kommen wieder, bis sie sitzen.";
+    const uts = [...new Set(R.aufgaben.map(a => a.k))].filter(k => UT[k]);
+    html = `<section class="karte" style="text-align:center"><h1>${lob}</h1>
+      <div class="werte"><div><b>${R.richtig}/${R.aufgaben.length}</b>richtig</div><div><b>${mmss(sek)}</b>Minuten</div><div><b>${serie()}</b>Tage am Stück</div></div>
+      <p class="klein">Falsche Aufgaben kommen morgen wieder, richtige erst in ein paar Tagen.</p></section>
+      <section class="karte"><h2>Dein Stand</h2><ul class="liste">${uts.map(k => `<li><div class="zwischen"><div><b>${ESC(UT[k].titel)}</b><div class="klein">${ESC(UT[k].thema.titel)}</div></div>
+        <div class="klein">${[1, 2, 3].map(st => `${STUFEN[st][0].toUpperCase()} <span style="color:var(--akzent)">${sternText(sterne(k, st))}</span>`).join(" ")}</div></div></li>`).join("")}</ul></section>`;
+  }
+  sichern();
+  main().innerHTML = html + `<p class="reihe"><button class="knopf" id="fertig">Fertig</button>${R.art === "tagesrunde" ? `<button class="knopf zweit" id="extra">Extrarunde</button>` : ""}</p>`;
+  $$("[data-w]").forEach(b => b.onclick = () => { const i = +b.dataset.w; $("#w" + i).innerHTML = `<div class="bild" style="margin-top:6px">${AUFG[R.erg[i].id].weg}</div>`; b.remove(); });
+  $$("[data-thema]").forEach(b => b.onclick = () => { R = null; window.R = null; geh("thema", {id: b.dataset.thema}); });
+  $("#fertig").onclick = () => { R = null; window.R = null; zeige(); };
+  if ($("#extra")) $("#extra").onclick = () => { R = null; window.R = null; tagesrunde(); };
   window.scrollTo(0, 0);
 }
 
-// ---------------------------------------------------------------- Zurück-Taste (Android-App) und Offline (PWA)
-// Gibt true zurück, wenn die App selbst einen Schritt zurückgegangen ist; false = am Anfang, App darf schließen.
-window.abiZurueck = function () {
-  if (R && !R.ende) { pausieren(); return true; }
-  if (R && R.ende) { R = null; window.R = null; zeigeStart(); return true; }
-  return false;
+// ======================================================================== Mathe-Tastatur
+const TASTEN = [["7", "8", "9", "÷", "(", ")"], ["4", "5", "6", "·", "x", "^"], ["1", "2", "3", "−", "√", "π"], ["0", ",", ";", "+", "e", "|"], ["ABC", "←", "→", "⌫", "OK"]];
+let FELD = null;
+function tastaturAn() { const t = S.einst.tastatur; return t === "an" || (t === "auto" && matchMedia("(pointer: coarse)").matches); }
+function tastaturAuf(f) {
+  if (!tastaturAn() || f.dataset.abc) return;
+  FELD = f; f.setAttribute("inputmode", "none");
+  const t = $("#tastatur");
+  if (!t.innerHTML) {
+    t.innerHTML = TASTEN.map((z, i) => `<div class="tz" style="${i === 4 ? "grid-template-columns:1.2fr 1fr 1fr 1.2fr 1.6fr" : ""}">${z.map(k => `<button type="button" data-t="${k}" class="${/^(ABC|←|→|⌫)$/.test(k) ? "f" : k === "OK" ? "ok" : ""}">${k}</button>`).join("")}</div>`).join("");
+    t.addEventListener("pointerdown", e => { const b = e.target.closest("button"); if (!b) return; e.preventDefault(); taste(b.dataset.t); });
+  }
+  document.body.classList.add("tasten");
+  setTimeout(() => f.scrollIntoView({block: "center", behavior: "smooth"}), 50);
+}
+function tastaturZu() { document.body.classList.remove("tasten"); FELD = null; }
+function taste(k) {
+  const f = FELD; if (!f) return;
+  const ein = s => { const a = f.selectionStart ?? f.value.length, b = f.selectionEnd ?? a; f.setRangeText(s, a, b, "end"); };
+  if (k === "⌫") { const a = f.selectionStart, b = f.selectionEnd; if (a === b && a > 0) f.setRangeText("", a - 1, a, "end"); else f.setRangeText("", a, b, "end"); }
+  else if (k === "←") f.setSelectionRange(Math.max(0, f.selectionStart - 1), Math.max(0, f.selectionStart - 1));
+  else if (k === "→") f.setSelectionRange(f.selectionStart + 1, f.selectionStart + 1);
+  else if (k === "OK") { tastaturZu(); f.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter"})); return; }
+  else if (k === "ABC") { tastaturZu(); f.dataset.abc = "1"; f.setAttribute("inputmode", "text"); f.blur(); setTimeout(() => f.focus(), 30); return; }
+  else ein({"÷": "/", "·": "*", "−": "-", "√": "√("}[k] || k);
+  f.focus({preventScroll: true});
+}
+document.addEventListener("focusin", e => { if (!e.target.classList || !e.target.classList.contains("eingabe")) tastaturZu(); });
+
+// ======================================================================== Reiter „Tests“
+SEITEN.tests = () => {
+  kopf("Tests und Kontrollen", false);
+  const k = S.klasse, meine = themenFuer(k), abi = k === "abi" || k === "ober";
+  const letzte = S.tests.slice(-5).reverse();
+  main().innerHTML = `<section class="karte"><h2>📝 Kurztest zu einem Thema</h2><p class="klein">10 Minuten, ohne Hinweise. Ab 80 % gibt es das Abzeichen ✓.</p>
+      <select class="text" id="kt">${meine.map(t => `<option value="${t.id}">${ESC(t.titel)}${kurztestBestanden(t.id) ? " ✓" : ""}</option>`).join("")}</select>
+      <p><button class="knopf" id="ktlos">Kurztest starten</button></p></section>
+    ${k !== "abi" ? `<section class="karte"><h2>🏫 Klassenarbeit üben</h2><p class="klein">45 Minuten, bis zu 3 Themen, mit Punkteverteilung und Note.</p>
+      <button class="knopf" id="ka">Klassenarbeit zusammenstellen</button></section>` : ""}
+    <section class="karte"><h2>🔎 Lückencheck</h2><p class="klein">15 kurze Aufgaben aus dem Stoff vor ${ESC(klasseTitel(k))}. Danach weißt du, was du wiederholen solltest.</p>
+      <button class="knopf zweit" id="lc">Lückencheck starten</button></section>
+    ${abi ? `<section class="karte"><h2>🎓 Abitur</h2><ul class="liste">
+      <li><button class="zeile" id="abiA"><div class="tx"><b>Prüfungsteil A üben</b><div class="klein">8 Aufgaben ohne Hilfsmittel, 30 Minuten</div></div><span class="pfeil">›</span></button></li>
+      <li><button class="zeile" id="stil"><div class="tx"><b>Abi-Stil-Aufgaben</b><div class="klein">${KAT.abistil.length} Aufgaben aus Teil A und Teil B, komplett mit Lösungen</div></div><span class="pfeil">›</span></button></li>
+      <li><button class="zeile" id="probe"><div class="tx"><b>Probeabitur</b><div class="klein">Teil A und Teil B mit echter Zeit</div></div><span class="pfeil">›</span></button></li>
+      <li><button class="zeile" id="fahrplan"><div class="tx"><b>Abi-Fahrplan</b><div class="klein">Was ist bis zur Prüfung wann dran?</div></div><span class="pfeil">›</span></button></li></ul></section>` : ""}
+    <section class="karte"><h2>Letzte Ergebnisse</h2>${letzte.length ? `<table class="tab"><tr><th>Datum</th><th>Test</th><th>Ergebnis</th></tr>${letzte.map(x => `<tr><td>${datumVon(x.d)}</td><td>${ESC(x.titel)}</td><td>${x.prozent} %${x.np !== undefined ? ` · ${x.np} NP` : ""}</td></tr>`).join("")}</table>` : `<p class="leer">Noch keine Tests.</p>`}</section>`;
+  $("#ktlos").onclick = () => kurztest($("#kt").value);
+  if ($("#ka")) $("#ka").onclick = () => geh("klassenarbeit");
+  $("#lc").onclick = () => lueckencheck(k);
+  if (abi) { $("#abiA").onclick = abiTeilA; $("#stil").onclick = () => geh("stilliste"); $("#probe").onclick = () => geh("probe"); $("#fahrplan").onclick = () => geh("fahrplan"); }
 };
+function mischen(liste, seed) { const a = liste.slice(); let s = seed || 1; for (let i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+async function kurztest(tid) {
+  const t = THEMEN[tid];
+  laedt();
+  try {
+    await datei(tid);
+    const auto = aufgabenIn(tid).filter(a => a.r.t !== "selbst");
+    const ids = [];
+    for (const st of [2, 1, 3]) for (const u of t.ut) { const a = sortiert(auto.filter(x => x.k === u.id && x.st === st && !ids.includes(x.id)))[0]; if (a && ids.length < 10 && ids.filter(i => AUFG[i].k === u.id).length < 3) ids.push(a.id); }
+    if (!ids.length) throw new Error("Zu diesem Thema gibt es keine automatisch prüfbaren Aufgaben für einen Kurztest.");
+    ids.sort((a, b) => AUFG[a].st - AUFG[b].st);
+    starteSitzung({art: "kurztest", titel: `Kurztest · ${t.titel}`, ids, test: true, zeit: 600, ziel: tid});
+  } catch (e) { fehlerZeigen(e); }
+}
+async function lueckencheck(k) {
+  const vor = {"5": "5", "6": "5", "7": "6", "8": "7", "9": "8", "10": "9", "ober": "10", "abi": "ober"}[k] || "5";
+  const themen = themenFuer(vor).concat(k === "abi" ? themenFuer("10") : []).slice(0, 15);
+  laedt();
+  try {
+    await Promise.all(themen.map(t => datei(t.id)));
+    const ids = [];
+    themen.forEach(t => { const a = aufgabenIn(t.id).filter(x => x.r.t !== "selbst" && x.st === 1); if (a.length) ids.push(a[(heute() + ids.length) % a.length].id); });
+    starteSitzung({art: "lueckencheck", titel: `Lückencheck · Stoff bis ${klasseTitel(vor)}`, ids: ids.slice(0, 15), test: true, zeit: 0});
+  } catch (e) { fehlerZeigen(e); }
+}
+async function abiTeilA() {
+  const ts = KAT.themen.filter(t => t.id.startsWith("abi_"));
+  laedt();
+  try {
+    await Promise.all(ts.map(t => datei(t.id)));
+    let ids = [];
+    ts.forEach((t, gi) => { const a = mischen(aufgabenIn(t.id).filter(x => x.r.t !== "selbst" && x.st >= 2), heute() + gi); ids = ids.concat(a.slice(0, gi === 0 ? 4 : 2).map(x => x.id)); });
+    starteSitzung({art: "abiA", titel: "Prüfungsteil A", ids, test: true, zeit: 1800});
+  } catch (e) { fehlerZeigen(e); }
+}
+SEITEN.klassenarbeit = p => {
+  const k = p.klasse || S.klasse;
+  kopf("Klassenarbeit üben", true);
+  const liste = themenFuer(k);
+  main().innerHTML = `<section class="karte"><div class="chips" id="kl">${KAT.klassen.filter(x => x.id !== "abi").map(x => `<button data-k="${x.id}" class="${x.id === k ? "an" : ""}">${ESC(x.titel)}</button>`).join("")}</div>
+    <p class="klein">Wähle bis zu 3 Themen, die in der Arbeit drankommen:</p>
+    <ul class="liste">${liste.map(t => `<li><label class="zeile"><input type="checkbox" value="${t.id}" style="width:22px;height:22px"><div class="tx">${ESC(t.titel)}</div>${ring(themaProzent(t))}</label></li>`).join("")}</ul>
+    <div class="meldung falsch" id="m"></div><p><button class="knopf voll" id="los">Klassenarbeit starten (45 Minuten)</button></p></section>`;
+  $$("#kl button").forEach(b => b.onclick = () => { akt().p = {klasse: b.dataset.k}; zeige(); });
+  $$('input[type="checkbox"]').forEach(c => c.onchange = () => { if ($$('input:checked').length > 3) c.checked = false; });
+  $("#los").onclick = async () => {
+    const gew = $$('input:checked').map(c => c.value);
+    if (!gew.length) { $("#m").textContent = "Bitte mindestens ein Thema wählen."; return; }
+    laedt();
+    try {
+      await Promise.all(gew.map(datei));
+      const ids = [], je = Math.ceil(10 / gew.length);
+      gew.forEach((tid, gi) => {
+        const auto = mischen(aufgabenIn(tid).filter(a => a.r.t !== "selbst"), heute() * 7 + gi);
+        const plan = [1, 1, 2, 2, 3, 1, 2, 3, 2, 1].slice(0, je);
+        plan.forEach(st => { const a = auto.find(x => x.st === st && !ids.includes(x.id)) || auto.find(x => !ids.includes(x.id)); if (a && ids.length < 10) ids.push(a.id); });
+      });
+      ids.sort((a, b) => AUFG[a].st - AUFG[b].st);
+      starteSitzung({art: "klassenarbeit", titel: `Klassenarbeit · ${gew.map(id => THEMEN[id].titel).join(", ")}`, ids, test: true, zeit: 2700});
+    } catch (e) { fehlerZeigen(e); }
+  };
+};
+
+// ======================================================================== Abi-Stil
+const GEB = Object.fromEntries(GEBIETE);
+function stilStatus(id) { const s = S.stil[id]; return !s ? "offen" : s.status || "angefangen"; }
+SEITEN.stilliste = p => {
+  kopf("Abi-Stil-Aufgaben", true);
+  const f = Object.assign({g: "", teil: "", st: 0, status: ""}, S.stilFilter || {}, p);
+  const liste = KAT.abistil.filter(a => (!f.g || a.g === f.g) && (!f.teil || a.teil === f.teil) && (!f.st || a.st === f.st) && (!f.status || stilStatus(a.id) === f.status));
+  const knopf = (feld, wert, text) => `<button data-f="${feld}" data-w="${wert}" class="${String(f[feld]) === String(wert) ? "an" : ""}">${text}</button>`;
+  const bearbeitet = KAT.abistil.filter(a => stilStatus(a.id) === "bearbeitet");
+  const mnp = bearbeitet.length ? Math.round(bearbeitet.reduce((s, a) => s + (S.stil[a.id].np || 0), 0) / bearbeitet.length) : null;
+  main().innerHTML = `<section class="karte"><p class="klein">Vollständige Aufgaben wie im Abitur – mit Material, allen Teilaufgaben und den Lösungen Schritt für Schritt samt Punkteverteilung.
+      ${bearbeitet.length ? `Bearbeitet: ${bearbeitet.length}, im Schnitt ${mnp} Notenpunkte.` : ""}</p>
+      <div class="chips">${knopf("g", "", "Alle")}${GEBIETE.map(([g, t]) => knopf("g", g, t)).join("")}</div>
+      <div class="chips">${knopf("teil", "", "Teil A + B")}${knopf("teil", "A", "Teil A (ohne Hilfsmittel)")}${knopf("teil", "B", "Teil B (mit Hilfsmitteln)")}</div>
+      <div class="chips">${knopf("st", 0, "alle Stufen")}${[1, 2, 3].map(s => knopf("st", s, STUFEN[s])).join("")}${knopf("status", "", "alle")}${knopf("status", "offen", "offen")}${knopf("status", "angefangen", "angefangen")}${knopf("status", "bearbeitet", "bearbeitet")}</div></section>
+    <section class="karte"><ul class="liste">${liste.map(a => { const s = S.stil[a.id]; return `<li><button class="zeile" data-id="${a.id}">
+      <div class="tx"><b>${ESC(a.titel)}</b><div class="klein">${GEB[a.g]} · Teil ${a.teil} · <span class="stufe s${a.st}b">${STUFEN[a.st].toUpperCase()}</span> · ${a.be} BE · ${a.zeit} Min.${S.merken.includes(a.id) ? " · 🔖" : ""}</div></div>
+      <span class="klein">${stilStatus(a.id) === "bearbeitet" ? `<b class="ok">${s.np} NP</b>` : stilStatus(a.id) === "angefangen" ? "angefangen" : ""}</span><span class="pfeil">›</span></button></li>`; }).join("") || `<li class="leer">Keine Aufgabe passt zu diesem Filter.</li>`}</ul></section>`;
+  $$("[data-f]").forEach(b => b.onclick = () => { const w = b.dataset.f === "st" ? +b.dataset.w : b.dataset.w; S.stilFilter = Object.assign({}, f, {[b.dataset.f]: w}); sichern(); akt().p = {}; zeige(); });
+  $$("[data-id]").forEach(b => b.onclick = () => geh("stil", {id: b.dataset.id}));
+};
+SEITEN.stil = async p => {
+  const meta = STILMETA[p.id];
+  kopf(meta ? meta.titel : "Abi-Stil", true);
+  document.body.classList.add("sitzung");
+  laedt();
+  let a;
+  try { await datei(meta.datei); a = STIL[p.id]; } catch (e) { return fehlerZeigen(e); }
+  if (akt().v !== "stil" || akt().p.id !== p.id) return;
+  const zst = S.stil[p.id] = S.stil[p.id] || {status: "angefangen"};
+  const probe = S.probe && S.probe.ids.includes(p.id) && !zst.np;
+  const modus = probe ? "pruefung" : (p.modus || zst.modus || "lernen");
+  zst.modus = modus;
+  if (modus === "pruefung" && !zst.pstart && !zst.abgegeben) zst.pstart = Date.now();
+  sichern();
+  const teile = a.bloecke.flatMap(b => b.teile);
+  const offenbart = zst.offen || (zst.offen = {});    // nr → Anzahl aufgedeckter Schritte
+  const abgegeben = modus !== "pruefung" || zst.abgegeben;
+  const loesungHtml = t => { const n = offenbart[t.nr] || 0; return n ? `<div class="loesung"><div class="zwischen klein"><b>Lösung ${t.nr})</b><span class="be">${t.be} BE</span></div>${t.schritte.slice(0, n).map(s => `<div class="bild">${s}</div>`).join("")}${n < t.schritte.length ? `<p class="klein">Schritt ${n} von ${t.schritte.length}</p>` : ""}</div>` : ""; };
+  const steuer = t => {
+    if (modus === "pruefung") return "";
+    const n = offenbart[t.nr] || 0, alle = n >= t.schritte.length;
+    if (modus === "lernen") return alle ? "" : `<div class="reihe"><button class="knopf zweit klein" data-schritt="${t.nr}">${n ? "Nächster Schritt" : "💡 Erster Schritt"}</button><button class="knopf zweit klein" data-alles="${t.nr}">Ganze Lösung</button></div>`;
+    const feld = t.r ? `<div class="feld"><label for="e${t.nr}">${ESC(t.r.teile[0].l)}</label><div class="reihe" style="flex-wrap:nowrap"><input id="e${t.nr}" class="text eingabe" data-nr="${t.nr}" autocomplete="off" inputmode="${tastaturAn() ? "none" : "text"}"><button class="knopf klein" data-pruef="${t.nr}">Prüfen</button></div><div class="hinweis">${ESC(beispiel(t.r.teile[0]))}</div><div class="meldung" id="m${t.nr}"></div></div>` : "";
+    return feld + (alle ? "" : `<button class="knopf zweit klein" data-alles="${t.nr}">Lösung zeigen</button>`);
+  };
+  const bew = zst.bew || (zst.bew = {});
+  const summe = () => teile.reduce((s, t) => s + (bew[t.nr] || 0), 0);
+  main().innerHTML = `<section class="karte"><div class="zwischen"><div><b>${ESC(a.titel)}</b><div class="klein">${GEB[a.g]} · Teil ${a.teil} · ${STUFEN[a.st]} · ${a.be} BE · Richtzeit ${a.zeit} Min.<br>${ESC(a.teil === "A" ? "ohne Hilfsmittel" : "mit Hilfsmitteln: " + a.hm)}</div></div>
+      <button class="knopf zweit klein" id="merk">${S.merken.includes(a.id) ? "🔖" : "🔖 Merken"}</button></div>
+      ${probe ? `<p class="klein">Teil des Probeabiturs – Prüfungsmodus.</p>` : `<div class="seg" style="margin-top:10px">${[["lernen", "Lernen"], ["ueben", "Üben"], ["pruefung", "Prüfung"]].map(([m, t]) => `<button data-modus="${m}" class="${m === modus ? "an" : ""}">${t}</button>`).join("")}</div>
+      <p class="klein" style="margin-bottom:0">${{lernen: "Teilaufgabe für Teilaufgabe: Lösung schrittweise aufdecken.", ueben: "Auf Papier rechnen, Ergebnis eingeben oder Lösung zeigen.", pruefung: "Mit Zeit und ohne Hilfe – Lösungen erst nach dem Abgeben."}[modus]}</p>`}</section>
+    <section class="karte material${zst.pin ? " angeheftet" : ""}" id="material"><div class="zwischen"><b>Material</b><button class="knopf zweit klein" id="pin">${zst.pin ? "📌 gelöst" : "📌 Anheften"}</button></div><div class="bild">${a.einl}</div></section>
+    ${a.bloecke.map(b => (b.intro ? `<section class="karte"><div class="bild">${b.intro}</div></section>` : "") + b.teile.map(t => `<section class="karte teil" id="t${t.nr}">
+      ${t.vor ? `<div class="bild" style="margin-bottom:8px">${t.vor}</div>` : ""}
+      <div class="kopfz"><span class="nr">${t.nr})</span><span class="be">${t.be} BE</span></div><div class="bild">${t.text}</div>
+      <div id="s${t.nr}" style="margin-top:8px">${steuer(t)}</div><div id="l${t.nr}">${abgegeben ? loesungHtml(t) : ""}</div></section>`).join("")).join("")}
+    ${modus === "pruefung" && !zst.abgegeben ? `<p><button class="knopf voll" id="abgeben">Abgeben und Lösungen ansehen</button></p>` : `
+    <section class="karte" id="bewertung"><h2>Selbst bewerten</h2><p class="klein">Vergleiche mit den Lösungen und der Punkteverteilung und trage ein, wie viele BE du je Teilaufgabe erreicht hast.</p>
+      ${teile.map(t => `<div class="zwischen" style="padding:6px 0;border-top:1px solid var(--rand)"><span><b>${t.nr})</b> <span class="klein">max. ${t.be} BE</span></span>
+        <span class="stepper"><button data-minus="${t.nr}">−</button><b id="b${t.nr}">${bew[t.nr] || 0} / ${t.be}</b><button data-plus="${t.nr}">+</button><button class="knopf zweit klein" data-voll="${t.nr}">alle</button></span></div>`).join("")}
+      <div class="zwischen" style="border-top:2px solid var(--rand);padding-top:10px;margin-top:4px"><b id="summe"></b><button class="knopf" id="speichern">Speichern</button></div>
+      <div class="meldung ok" id="gespeichert"></div>
+      ${zst.np !== undefined ? `<p class="klein">Zuletzt: ${zst.be} von ${a.be} BE = ${zst.np} Notenpunkte (${datumVon(zst.d)}).</p>` : ""}</section>`}
+    <section class="karte"><h2>Notiz</h2><textarea class="text" id="notiz" rows="3" placeholder="z. B. mit Lehrkraft besprechen">${ESC(S.notizen[a.id] || "")}</textarea></section>`;
+  const sumZeigen = () => { if (!$("#summe")) return; const s = summe(), pr = Math.round(100 * s / a.be); $("#summe").textContent = `${s} / ${a.be} BE · ${pr} % · ${notenpunkte(pr)} Notenpunkte`; };
+  sumZeigen();
+  if (modus === "pruefung" && !zst.abgegeben) {
+    if (probe) uhrStart(() => S.probe.zeit - Math.round((Date.now() - S.probe.start) / 1000));
+    else uhrStart(() => a.zeit * 60 - Math.round((Date.now() - zst.pstart) / 1000));
+  }
+  $("#merk").onclick = () => { const i = S.merken.indexOf(a.id); if (i < 0) S.merken.push(a.id); else S.merken.splice(i, 1); sichern(); $("#merk").textContent = i < 0 ? "🔖" : "🔖 Merken"; };
+  $("#pin").onclick = () => { zst.pin = !zst.pin; sichern(); $("#material").classList.toggle("angeheftet", zst.pin); $("#pin").textContent = zst.pin ? "📌 gelöst" : "📌 Anheften"; };
+  $$("[data-modus]").forEach(b => b.onclick = () => { zst.modus = b.dataset.modus; if (b.dataset.modus === "pruefung") { zst.abgegeben = false; zst.pstart = Date.now(); zst.offen = {}; } sichern(); akt().p = {id: a.id, modus: b.dataset.modus}; zeige(); });
+  const neuZeichnen = t => { offenbart[t.nr] = Math.min(t.schritte.length, offenbart[t.nr] || 0); sichern(); $("#s" + t.nr).innerHTML = steuer(t); $("#l" + t.nr).innerHTML = loesungHtml(t); binden(); };
+  function binden() {
+    $$("[data-schritt]").forEach(b => b.onclick = () => { const t = teile.find(x => x.nr === b.dataset.schritt); offenbart[t.nr] = (offenbart[t.nr] || 0) + 1; neuZeichnen(t); });
+    $$("[data-alles]").forEach(b => b.onclick = () => { const t = teile.find(x => x.nr === b.dataset.alles); offenbart[t.nr] = t.schritte.length; neuZeichnen(t); });
+    $$("[data-pruef]").forEach(b => b.onclick = () => stilPruefen(b.dataset.pruef));
+    $$(".eingabe").forEach(f => { f.onkeydown = e => { if (e.key === "Enter") stilPruefen(f.dataset.nr); }; f.onfocus = () => tastaturAuf(f); });
+  }
+  function stilPruefen(nr) {
+    const t = teile.find(x => x.nr === nr), f = $("#e" + nr), m = $("#m" + nr);
+    if (!f.value.trim()) return;
+    tastaturZu();
+    const ok = pruefeTeil(t.r.teile[0], f.value);
+    m.className = "meldung " + (ok ? "ok" : "falsch");
+    m.textContent = ok ? "Richtig! ✓" : "Noch nicht – prüfe deine Rechnung oder sieh dir die Lösung an.";
+    if (ok && !(bew[nr])) { bew[nr] = t.be; sichern(); const el = $("#b" + nr); if (el) el.textContent = `${t.be} / ${t.be}`; sumZeigen(); }
+  }
+  binden();
+  if ($("#abgeben")) $("#abgeben").onclick = () => { zst.abgegeben = true; teile.forEach(t => { offenbart[t.nr] = t.schritte.length; }); sichern(); zeige(); };
+  const setz = (nr, w) => { const t = teile.find(x => x.nr === nr); bew[nr] = Math.max(0, Math.min(t.be, w)); $("#b" + nr).textContent = `${bew[nr]} / ${t.be}`; sumZeigen(); };
+  $$("[data-minus]").forEach(b => b.onclick = () => setz(b.dataset.minus, (bew[b.dataset.minus] || 0) - 1));
+  $$("[data-plus]").forEach(b => b.onclick = () => setz(b.dataset.plus, (bew[b.dataset.plus] || 0) + 1));
+  $$("[data-voll]").forEach(b => b.onclick = () => { const t = teile.find(x => x.nr === b.dataset.voll); setz(t.nr, t.be); });
+  if ($("#speichern")) $("#speichern").onclick = () => {
+    const s = summe(), pr = Math.round(100 * s / a.be);
+    Object.assign(zst, {status: "bearbeitet", be: s, max: a.be, np: notenpunkte(pr), d: heute(), schwach: teile.filter(t => (bew[t.nr] || 0) < t.be / 2).map(t => t.nr)});
+    if (!S.tage.includes(heute())) S.tage.push(heute());
+    S.tests.push({art: "abistil", titel: `Abi-Stil · ${a.titel}`, ziel: a.id, d: heute(), punkte: s, max: a.be, prozent: pr, np: zst.np});
+    sichern();
+    $("#gespeichert").textContent = `Gespeichert: ${zst.np} Notenpunkte.` + (S.probe && S.probe.ids.includes(a.id) ? " Weiter im Probeabitur." : "");
+    uhrStopp();
+  };
+  $("#notiz").oninput = e => { S.notizen[a.id] = e.target.value; sichern(); };
+};
+SEITEN.probe = () => {
+  kopf("Probeabitur", true);
+  const P = S.probe;
+  if (!P) {
+    main().innerHTML = `<section class="karte"><h2>Probeabitur</h2><p>Eine Prüfung wie im Abitur:</p>
+      <ul><li><b>Teil A</b> (ohne Hilfsmittel): 4 Aufgaben aus allen drei Gebieten</li><li><b>Teil B</b> (mit Hilfsmitteln): eine große Analysis-Aufgabe und eine aus Stochastik oder Geometrie</li></ul>
+      <div class="feld"><label>Zweites Gebiet in Teil B</label><div class="chips" id="g2"><button data-g="stochastik" class="an">Stochastik</button><button data-g="geometrie">Geometrie</button></div></div>
+      <p class="klein">Die Zeit läuft für die ganze Prüfung. Jede Aufgabe gibst du einzeln ab und bewertest sie selbst – am Ende siehst du deine Notenpunkte.</p>
+      <p><button class="knopf voll" id="los">Probeabitur starten</button></p></section>`;
+    let g2 = "stochastik";
+    $$("#g2 button").forEach(b => b.onclick = () => { g2 = b.dataset.g; $$("#g2 button").forEach(x => x.classList.toggle("an", x === b)); });
+    $("#los").onclick = () => {
+      const offen = a => stilStatus(a.id) !== "bearbeitet";
+      const w = (liste, n, seed) => mischen(liste.filter(offen).length >= n ? liste.filter(offen) : liste, seed).slice(0, n);
+      const A = ["analysis", "analysis", "stochastik", "geometrie"].map((g, i) => w(KAT.abistil.filter(x => x.g === g && x.teil === "A" && x.st >= 2), 2, heute() + i)[i % 2]).filter(Boolean);
+      const B = [w(KAT.abistil.filter(x => x.g === "analysis" && x.teil === "B" && x.st >= 2), 1, heute())[0], w(KAT.abistil.filter(x => x.g === g2 && x.teil === "B" && x.st >= 2), 1, heute() + 9)[0]].filter(Boolean);
+      const ids = [...new Set(A.concat(B).map(x => x.id))];
+      ids.forEach(id => { S.stil[id] = {status: "angefangen", modus: "pruefung"}; });
+      S.probe = {ids, start: Date.now(), zeit: ids.reduce((s, id) => s + STILMETA[id].zeit, 0) * 60};
+      sichern(); zeige();
+    };
+    return;
+  }
+  const alle = P.ids.map(id => STILMETA[id]), fertigN = P.ids.filter(id => S.stil[id] && S.stil[id].np !== undefined && S.stil[id].d >= Math.floor(P.start / 86400000)).length;
+  uhrStart(() => P.zeit - Math.round((Date.now() - P.start) / 1000));
+  main().innerHTML = `<section class="karte"><h2>Probeabitur läuft</h2><p class="klein">${fertigN} von ${alle.length} Aufgaben bewertet. Gesamtzeit ${Math.round(P.zeit / 60)} Minuten.</p>
+    <ul class="liste">${alle.map(a => { const s = S.stil[a.id] || {}; return `<li><button class="zeile" data-id="${a.id}"><div class="tx"><b>Teil ${a.teil} · ${ESC(a.titel)}</b><div class="klein">${GEB[a.g]} · ${a.be} BE</div></div>
+      <span class="klein">${s.np !== undefined && s.abgegeben ? `<b class="ok">${s.be}/${a.be} BE</b>` : s.abgegeben ? "abgegeben" : ""}</span><span class="pfeil">›</span></button></li>`; }).join("")}</ul>
+    <p><button class="knopf voll" id="ende">Probeabitur beenden und auswerten</button></p></section>`;
+  $$("[data-id]").forEach(b => b.onclick = () => geh("stil", {id: b.dataset.id}));
+  $("#ende").onclick = () => {
+    const be = P.ids.reduce((s, id) => s + ((S.stil[id] && S.stil[id].abgegeben && S.stil[id].be) || 0), 0), max = alle.reduce((s, a) => s + a.be, 0);
+    const pr = Math.round(100 * be / max), np = notenpunkte(pr);
+    S.tests.push({art: "probeabi", titel: "Probeabitur", d: heute(), punkte: be, max, prozent: pr, np, sek: Math.round((Date.now() - P.start) / 1000)});
+    S.probe = null; sichern(); uhrStopp();
+    main().innerHTML = `<section class="karte" style="text-align:center"><h1>Probeabitur ausgewertet</h1><div class="werte"><div><b>${be}/${max}</b>BE</div><div><b>${pr} %</b>erreicht</div><div><b>${np}</b>Notenpunkte</div></div>
+      <p class="klein">Nicht bewertete Aufgaben zählen mit 0 BE. Schwache Teilaufgaben findest du unter Stand → Meine Fehler.</p><p><button class="knopf" onclick="zurueck()">Fertig</button></p></section>`;
+  };
+};
+SEITEN.fahrplan = () => {
+  kopf("Abi-Fahrplan", true);
+  const abiThemen = KAT.themen.filter(t => t.id.startsWith("abi_"));
+  const kapitel = [];
+  const maxLen = Math.max(...abiThemen.map(t => t.ut.length));
+  for (let i = 0; i < maxLen; i++) abiThemen.forEach(t => { if (t.ut[i]) kapitel.push({t, u: t.ut[i]}); });
+  let wochen = [];
+  const start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+  if (S.abiDatum) {
+    const n = Math.max(1, Math.min(40, Math.ceil((new Date(S.abiDatum) - start) / (7 * 86400000))));
+    const lern = Math.max(1, n - 2), je = Math.ceil(kapitel.length / lern);
+    for (let w = 0; w < n; w++) {
+      const von = new Date(start.getTime() + w * 7 * 86400000);
+      const inhalt = w < lern ? kapitel.slice(w * je, (w + 1) * je) : [];
+      wochen.push({von, inhalt, probe: w >= lern, stil: w < lern ? GEBIETE[w % 3] : null});
+    }
+  }
+  main().innerHTML = `<section class="karte"><h2>Wann ist deine Prüfung?</h2><div class="reihe"><input type="date" class="text" id="datum" value="${ESC(S.abiDatum)}" style="max-width:220px"><button class="knopf" id="ok">Plan erstellen</button></div>
+      <p class="klein">Der Plan verteilt die Lernziele von Prüfungsteil A auf die Wochen bis zur Prüfung, dazu jede Woche eine Abi-Stil-Aufgabe. Die letzten zwei Wochen: Probeabitur und Wiederholung.</p></section>
+    ${wochen.map((w, i) => { const jetzt = new Date() >= w.von && new Date() < new Date(w.von.getTime() + 7 * 86400000);
+      return `<section class="karte" style="${jetzt ? "border:2px solid var(--akzent)" : ""}"><div class="zwischen"><b>Woche ${i + 1} · ab ${w.von.toLocaleDateString("de-DE", {day: "numeric", month: "short"})}</b>${jetzt ? `<span class="be" style="background:var(--akzent)">diese Woche</span>` : ""}</div>
+      <ul class="liste">${w.probe ? `<li><button class="zeile" data-geh="probe"><div class="tx">🎓 Probeabitur schreiben und Fehler wiederholen</div><span class="pfeil">›</span></button></li>` :
+        w.inhalt.map(x => `<li><button class="zeile" data-thema="${x.t.id}">${ring(utProzent(x.u.id))}<div class="tx"><b>${ESC(x.u.titel)}</b><div class="klein">${ESC(x.t.titel)}</div></div><span class="pfeil">›</span></button></li>`).join("") +
+        `<li><button class="zeile" data-geh="stilliste" data-g="${w.stil[0]}"><div class="tx">✍️ Eine Abi-Stil-Aufgabe ${ESC(w.stil[1])}</div><span class="pfeil">›</span></button></li>`}</ul></section>`; }).join("")}`;
+  $("#ok").onclick = () => { S.abiDatum = $("#datum").value; sichern(); zeige(); };
+  $$("[data-thema]").forEach(b => b.onclick = () => geh("thema", {id: b.dataset.thema}));
+  $$("[data-geh]").forEach(b => b.onclick = () => { if (b.dataset.g) S.stilFilter = Object.assign({}, S.stilFilter, {g: b.dataset.g}); geh(b.dataset.geh); });
+};
+
+// ======================================================================== Reiter „Stand“
+SEITEN.stand = () => {
+  kopf("Dein Stand", false);
+  const karten = Object.values(S.karten), n = karten.reduce((s, k) => s + k.n, 0), r = karten.reduce((s, k) => s + k.r, 0);
+  const fehler = Object.entries(S.karten).filter(([id, k]) => k.l === 0 && AUFG_OK(id)).length;
+  const meine = themenFuer(S.klasse);
+  const klassen = KAT.klassen.filter(k => k.id === S.klasse || themenFuer(k.id).some(themaBegonnen));
+  const tage = new Set(S.tage), h = heute(), ende = h + (6 - ((new Date().getDay() + 6) % 7));
+  let kal = ""; for (let d = ende - 16 * 7 + 1; d <= ende; d++) kal += `<i class="${tage.has(d) ? "a" : ""}${d === h ? " h" : ""}" title="${datumVon(d)}"></i>`;
+  main().innerHTML = `<section class="karte"><div class="werte"><div><b>${n}</b>Aufgaben</div><div><b>${n ? Math.round(100 * r / n) : 0} %</b>richtig</div><div><b>${serie()}</b>Tage am Stück</div></div></section>
+    <section class="karte"><h2>Übersicht der letzten 16 Wochen</h2><div class="kal">${kal}</div></section>
+    <section class="karte"><ul class="liste"><li><button class="zeile" id="fehler"><div class="tx"><b>❗ Meine Fehler</b><div class="klein">${fehler} Aufgaben zuletzt falsch</div></div><span class="pfeil">›</span></button></li>
+      <li><button class="zeile" id="merkliste"><div class="tx"><b>🔖 Lesezeichen</b><div class="klein">${S.merken.length} gemerkt</div></div><span class="pfeil">›</span></button></li></ul></section>
+    <section class="karte"><h2>Klassen</h2>${klassen.map(k => { const ts = themenFuer(k.id), p = ts.length ? Math.round(ts.reduce((s, t) => s + themaProzent(t), 0) / ts.length) : 0;
+      return `<div style="margin:8px 0"><div class="zwischen"><b>${ESC(k.titel)}</b><span class="klein">${p} %</span></div><div class="balken"><i style="width:${p}%"></i></div></div>`; }).join("")}</section>
+    <section class="karte"><h2>${ESC(klasseTitel(S.klasse))}: Themen</h2><ul class="liste">${meine.map(t => `<li><button class="zeile" data-thema="${t.id}">${ring(themaProzent(t))}<div class="tx"><b>${ESC(t.titel)}</b>
+      <div class="klein">${t.ut.map(u => `<span class="ampel ${utProzent(u.id) >= 80 ? "g" : utProzent(u.id) >= 40 ? "y" : versucht(u.id, 1) ? "r" : ""}" style="display:inline-block;vertical-align:middle"></span>`).join(" ")}${kurztestBestanden(t.id) ? " · ✓ Kurztest" : ""}</div></div><span class="pfeil">›</span></button></li>`).join("")}</ul></section>`;
+  $("#fehler").onclick = () => geh("fehler");
+  $("#merkliste").onclick = () => geh("merkliste");
+  $$("[data-thema]").forEach(b => b.onclick = () => geh("thema", {id: b.dataset.thema}));
+};
+const AUFG_OK = id => !!dateiVon(id) && !!THEMEN[dateiVon(id)];
+SEITEN.fehler = () => {
+  kopf("Meine Fehler", true);
+  const ids = Object.entries(S.karten).filter(([id, k]) => k.l === 0 && AUFG_OK(id)).map(([id]) => id);
+  const nachThema = {};
+  ids.forEach(id => { const t = dateiVon(id); (nachThema[t] = nachThema[t] || []).push(id); });
+  const stil = KAT.abistil.filter(a => S.stil[a.id] && (S.stil[a.id].schwach || []).length);
+  main().innerHTML = `<section class="karte"><p>Aufgaben, die du zuletzt falsch hattest. Richtig gelöst verschwinden sie von hier.</p>
+      ${ids.length ? `<button class="knopf voll" id="alle">Alle ${Math.min(ids.length, 20)} üben</button>` : `<p class="leer">Keine offenen Fehler – super!</p>`}</section>
+    ${Object.entries(nachThema).map(([t, l]) => `<section class="karte"><div class="zwischen"><b>${ESC(THEMEN[t].titel)}</b><button class="knopf zweit klein" data-t="${t}">${l.length} üben</button></div></section>`).join("")}
+    ${stil.length ? `<section class="karte"><h2>Abi-Stil: schwache Teilaufgaben</h2><ul class="liste">${stil.map(a => `<li><button class="zeile" data-stil="${a.id}"><div class="tx"><b>${ESC(a.titel)}</b><div class="klein">Teilaufgaben ${S.stil[a.id].schwach.join(", ")}</div></div><span class="pfeil">›</span></button></li>`).join("")}</ul></section>` : ""}`;
+  if ($("#alle")) $("#alle").onclick = () => starteSitzung({art: "fehler", titel: "Meine Fehler", ids: ids.slice(0, 20)});
+  $$("[data-t]").forEach(b => b.onclick = () => starteSitzung({art: "fehler", titel: `Fehler · ${THEMEN[b.dataset.t].titel}`, ids: nachThema[b.dataset.t].slice(0, 20)}));
+  $$("[data-stil]").forEach(b => b.onclick = () => geh("stil", {id: b.dataset.stil}));
+};
+SEITEN.merkliste = () => {
+  kopf("Lesezeichen", true);
+  const auf = S.merken.filter(AUFG_OK), stil = S.merken.filter(id => STILMETA[id]);
+  main().innerHTML = `<section class="karte">${auf.length ? `<div class="zwischen"><span>${auf.length} Übungsaufgaben</span><button class="knopf" id="ueben">Üben</button></div>` : `<p class="leer">Noch keine Übungsaufgaben gemerkt. Tippe bei einer Aufgabe auf „🔖 Merken“.</p>`}</section>
+    ${stil.length ? `<section class="karte"><h2>Abi-Stil</h2><ul class="liste">${stil.map(id => `<li><button class="zeile" data-stil="${id}"><div class="tx"><b>${ESC(STILMETA[id].titel)}</b><div class="klein">${GEB[STILMETA[id].g]} · Teil ${STILMETA[id].teil}</div></div><span class="pfeil">›</span></button></li>`).join("")}</ul></section>` : ""}`;
+  if ($("#ueben")) $("#ueben").onclick = () => starteSitzung({art: "merken", titel: "Lesezeichen", ids: auf.slice(0, 20)});
+  $$("[data-stil]").forEach(b => b.onclick = () => geh("stil", {id: b.dataset.stil}));
+};
+
+// ======================================================================== Reiter „Mehr“
+SEITEN.mehr = () => {
+  kopf("Mehr", false);
+  main().innerHTML = `<section class="karte"><h2>Profil</h2>
+      <div class="feld"><label for="pname">Name</label><input id="pname" class="text" maxlength="30" value="${ESC(S.name)}"></div>
+      <div class="feld"><label>Klasse</label><div class="chips" id="pkl">${KAT.klassen.map(k => `<button data-k="${k.id}" class="${S.klasse === k.id ? "an" : ""}">${ESC(k.titel)}</button>`).join("")}</div></div>
+      <div class="feld"><label for="pland">Bundesland</label><select id="pland" class="text">${KAT.laender.map(l => `<option value="${l.id}" ${S.land === l.id ? "selected" : ""}>${ESC(l.titel)}</option>`).join("")}</select></div>
+      <div class="feld"><label>Profile auf diesem Gerät</label><div class="chips">${PR.liste.map(p => `<button data-p="${p.id}" class="${p.id === PR.aktiv ? "an" : ""}">${ESC(p.name || "(neu)")}</button>`).join("")}<button id="pneu">＋ Profil</button></div></div></section>
+    <section class="karte"><ul class="liste">
+      <li><button class="zeile" data-geh="formeln"><div class="tx"><b>📄 Formelkarten und Merkzettel</b></div><span class="pfeil">›</span></button></li>
+      <li><button class="zeile" data-geh="fahrplan"><div class="tx"><b>🗓 Abi-Fahrplan</b></div><span class="pfeil">›</span></button></li>
+      <li><button class="zeile" data-geh="stilliste"><div class="tx"><b>✍️ Abi-Stil-Aufgaben</b></div><span class="pfeil">›</span></button></li>
+      <li><button class="zeile" data-geh="merkliste"><div class="tx"><b>🔖 Lesezeichen</b></div><span class="pfeil">›</span></button></li></ul></section>
+    <section class="karte"><h2>Einstellungen</h2>
+      <label class="zwischen" style="padding:6px 0"><span>Dunkles Design</span><input type="checkbox" id="dunkel" ${S.einst.dunkel ? "checked" : ""} style="width:24px;height:24px"></label>
+      <label class="zwischen" style="padding:6px 0"><span>Große Schrift</span><input type="checkbox" id="gross" ${S.einst.gross ? "checked" : ""} style="width:24px;height:24px"></label>
+      <div class="zwischen" style="padding:6px 0"><span>Mathe-Tastatur</span><select id="tast" class="text" style="max-width:170px">${[["auto", "automatisch"], ["an", "immer"], ["aus", "nie"]].map(([v, t]) => `<option value="${v}" ${S.einst.tastatur === v ? "selected" : ""}>${t}</option>`).join("")}</select></div></section>
+    <section class="karte"><h2>Gerät wechseln</h2><p class="klein">Mit dem Code nimmst du deinen Lernstand auf ein anderes Gerät mit.</p>
+      <div class="reihe"><button class="knopf zweit" id="export">Code anzeigen</button><button class="knopf zweit" id="import">Code eingeben</button></div><div id="codebox"></div></section>
+    <section class="karte" id="offlinebox"><h2>Offline</h2><p class="klein">Aufgaben werden beim ersten Öffnen gespeichert. Hier kannst du alle auf einmal laden (ca. ${Math.round(KAT.themen.reduce((s, t) => s + (t.kb || 0), 0) / 1024)} MB).</p>
+      <button class="knopf zweit" id="offline">Alle Aufgaben offline speichern</button><div class="klein" id="offm"></div></section>
+    <section class="karte"><h2>Über die App</h2><p class="klein">Abi-Trainer Mathe ${VERSION} · Berlin Ideaproject · Aufgabenstand ${ESC(KAT.stand || "")}.<br>
+      Alle Aufgaben sind selbst erstellt. Aufgaben „im Abi-Stil“ übernehmen nur das Format der Prüfungen, es sind keine Original-Abituraufgaben.<br>
+      Datenschutz: Die App speichert Name und Lernstand nur auf diesem Gerät. Es gibt kein Konto, keine Werbung und keine Weitergabe von Daten.</p>
+      <p><button class="knopf rot klein" id="loeschen">Dieses Profil löschen</button></p></section>`;
+  $("#pname").onchange = e => { const v = e.target.value.trim(); if (v) { S.name = v; sichern(); } };
+  $$("#pkl button").forEach(b => b.onclick = () => { S.klasse = b.dataset.k; sichern(); zeige(); });
+  $("#pland").onchange = e => { S.land = e.target.value; sichern(); };
+  $$("[data-p]").forEach(b => b.onclick = () => profilWechseln(b.dataset.p));
+  $("#pneu").onclick = profilNeu;
+  $$("[data-geh]").forEach(b => b.onclick = () => geh(b.dataset.geh));
+  $("#dunkel").onchange = e => { S.einst.dunkel = e.target.checked; sichern(); einstellungenAnwenden(); };
+  $("#gross").onchange = e => { S.einst.gross = e.target.checked; sichern(); einstellungenAnwenden(); };
+  $("#tast").onchange = e => { S.einst.tastatur = e.target.value; sichern(); };
+  $("#export").onclick = () => { $("#codebox").innerHTML = `<p><textarea id="code" class="text" rows="4" readonly>${btoa(unescape(encodeURIComponent(JSON.stringify(S))))}</textarea></p>`; $("#code").select(); };
+  $("#import").onclick = () => {
+    $("#codebox").innerHTML = `<p><textarea id="code" class="text" rows="4" placeholder="Code hier einfügen"></textarea></p><p><button class="knopf" id="codeok">Übernehmen</button></p><div class="meldung" id="codem"></div>`;
+    $("#codeok").onclick = () => {
+      try { const n = JSON.parse(decodeURIComponent(escape(atob($("#code").value.trim())))); if (!n || typeof n.karten !== "object") throw 0;
+        S = n.v === 2 ? Object.assign(neu(), n) : vonV1(n); S.einst = Object.assign(neu().einst, S.einst || {}); sichern(); einstellungenAnwenden(); V = [{v: "heute"}]; zeige(); }
+      catch (e) { $("#codem").className = "meldung falsch"; $("#codem").textContent = "Der Code ist nicht gültig."; }
+    };
+  };
+  if (!("serviceWorker" in navigator) || !navigator.serviceWorker.controller) $("#offlinebox").remove();
+  else $("#offline").onclick = async () => {
+    const keys = KAT.themen.map(t => t.id).concat([...new Set(KAT.abistil.map(a => a.datei))]);
+    let i = 0;
+    for (const k of keys) { try { await fetch(`daten/${k}.js`); } catch (e) { /* weiter */ } i++; $("#offm").textContent = `${i} von ${keys.length} gespeichert …`; }
+    $("#offm").textContent = "Fertig – alle Aufgaben sind offline verfügbar.";
+  };
+  $("#loeschen").onclick = () => { if (confirm(`Profil „${S.name}“ und den ganzen Lernstand löschen?`)) profilLoeschen(PR.aktiv); };
+};
+SEITEN.formeln = p => {
+  const k = p.klasse || S.klasse;
+  kopf("Formelkarten", true);
+  main().innerHTML = `<div class="chips" id="kl">${KAT.klassen.map(x => `<button data-k="${x.id}" class="${x.id === k ? "an" : ""}">${ESC(x.titel)}</button>`).join("")}</div>
+    <section class="karte"><ul class="liste">${themenFuer(k).map(t => `<li><button class="zeile" data-id="${t.id}"><div class="tx"><b>${ESC(t.titel)}</b><div class="klein">${t.ut.filter(u => u.merk).length} Merkkästen</div></div><span class="pfeil">›</span></button></li>`).join("")}</ul></section>`;
+  $$("#kl button").forEach(b => b.onclick = () => { akt().p = {klasse: b.dataset.k}; zeige(); });
+  $$("[data-id]").forEach(b => b.onclick = () => geh("merk", {id: b.dataset.id}));
+};
+
+// ======================================================================== Start
+$("#zurueck").onclick = () => zurueck();
+$$("#leiste button").forEach(b => b.onclick = () => { if (R && !R.ende) pausieren(); reiter(b.dataset.tab); });
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && location.hostname !== "appassets.androidplatform.net") {
   navigator.serviceWorker.register("sw.js").catch(() => { /* ohne Offline-Speicher weiter */ });
 }
-
 laden();
-$("#zurueck").onclick = pausieren;
-zeigeStart();
+history.replaceState({n: 1}, "");
+if (!KAT.themen.length) main().innerHTML = `<section class="karte"><p class="meldung falsch">Die Aufgaben fehlen (daten/katalog.js). Erst erzeugen: uv run python pool/erzeugen.py</p></section>`;
+else zeige();
 </script>
 </body>
 </html>
