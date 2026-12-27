@@ -1,0 +1,3 @@
+// Erzeugt von skripte/codes.py – nicht von Hand ändern.
+// modus: "probe" = Probierversion mit Freischaltcode, "voll" = alles frei (z. B. Kauf-App bei Google Play).
+window.ABI_LIZENZ = {"modus":"probe","kauf":"","frei":{"ut":1,"stil":2,"sim":false},"salz":"a6c98e770ee1d9cb","h":["0edc8c934c41953aa6b4","1ed30110d015c4ff0044","215d45e6f946d1eca362","2bf9313b481c395ed181","2da270ea6175776847b5","30faf65e2dbda949cc1b","4aa75a42b9e8c53440be","5534a3d62e64c00ee910","5b320a240b8ce02f8dbc","6100bb4498604edddd75","6cfae1da68810b241c47","aa786a65b77a4dbc602d","b65ad27b7e83be15792f","c9ee1f7df51f222ffbf8","ca9e893cd2d7b0bdfffe","de440a5121aef670aff4","eaf7eed156355d98fbbd","f6cef6b10a47c1a58bda","f925de5d82220aebbe40","fb1c0e65caa084db5922"]};
