@@ -60,6 +60,7 @@ body.sitzung nav.leiste,body.tasten nav.leiste{display:none}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips.umbruch{flex-wrap:wrap;overflow:visible}.chips.umbruch button{flex:0 1 auto;max-width:100%}
+.unterreihe{margin-left:12px}.chips.unterreihe button.an{background:var(--weich);color:var(--farbe2);border-color:var(--farbe)}
 .chips button{flex:none;border:2px solid var(--rand);background:var(--karte);border-radius:20px;padding:6px 14px;font-weight:600}
 .chips button.an{background:var(--farbe);border-color:var(--farbe);color:#fff}
 .liste{list-style:none;margin:0;padding:0}
@@ -345,6 +346,16 @@ function klassenWahl(id, gewaehlt) {
   const klein = (von, bis) => `<div class="klein" style="margin-top:6px">Klasse ${von}–${bis}</div><div class="chips umbruch">${KAT.klassen.filter(k => +k.id >= von && +k.id <= bis).map(k => knopf(k, "", "")).join("")}</div>`;
   return `<div id="${id}">${KAT.klassen.filter(k => text[k.id]).map(k => knopf(k, "wahlkarte", text[k.id])).join("")}
     <p style="margin:14px 0 0"><b>Lücken schließen</b></p>${klein(8, 10)}${klein(5, 7)}</div>`;
+}
+// Reiter oben auf „Themen“, „Klassenarbeit“ und „Merkzettel“: Abitur, Oberstufe, Klasse 8–10, Klasse 5–7; die einzelnen Klassen erst darunter
+const GRUPPEN = [[8, 10], [5, 7]];
+function klassenReiter(k, ohneAbi) {
+  const drin = ([von, bis], x) => +x >= von && +x <= bis;
+  const offen = GRUPPEN.find(g => drin(g, k));
+  const einzeln = KAT.klassen.filter(x => !(+x.id) && !(ohneAbi && x.id === "abi")).map(x => `<button data-k="${x.id}" class="${x.id === k ? "an" : ""}">${ESC(x.titel)}</button>`);
+  const gruppen = GRUPPEN.map(g => `<button data-ziel="${drin(g, S.klasse) ? S.klasse : g[1]}" class="${g === offen ? "an" : ""}">Klasse ${g[0]}–${g[1]}</button>`);
+  const unter = offen ? `<div class="chips umbruch unterreihe">${KAT.klassen.filter(x => drin(offen, x.id)).map(x => `<button data-k="${x.id}" class="${x.id === k ? "an" : ""}">${ESC(x.titel)}</button>`).join("")}</div>` : "";
+  return `<div id="kl"><div class="chips umbruch">${einzeln.concat(gruppen).join("")}</div>${unter}</div>`;
 }
 const klasseTitel = id => (KAT.klassen.find(k => k.id === id) || {titel: id}).titel;
 
@@ -1276,7 +1287,7 @@ SEITEN.themen = p => {
   kopf("Themen", false);
   const liste = themenFuer(k);
   const begonnen = KAT.themen.filter(themaBegonnen);
-  main().innerHTML = `<div class="chips" id="kl">${KAT.klassen.map(x => `<button data-k="${x.id}" class="${x.id === k ? "an" : ""}">${ESC(x.titel)}</button>`).join("")}</div>
+  main().innerHTML = `${klassenReiter(k)}
     <p><input class="text suchfeld" id="suche" placeholder="Thema suchen, z. B. Pythagoras" autocomplete="off"></p>
     ${begonnen.length ? `<p><button class="knopf zweit voll" id="gemischt">${ic("mischen")} Gemischt üben – 10 Aufgaben aus deinen Themen</button></p>` : ""}
     <div class="kacheln" id="kacheln"></div>`;
@@ -1297,7 +1308,7 @@ SEITEN.themen = p => {
   };
   zeichne("");
   $("#suche").oninput = e => zeichne(e.target.value.trim());
-  $$("#kl button").forEach(b => b.onclick = () => { V[0] = {v: "themen", p: {klasse: b.dataset.k}}; zeige(); });
+  $$("#kl button").forEach(b => b.onclick = () => { V[0] = {v: "themen", p: {klasse: b.dataset.k || b.dataset.ziel}}; zeige(); });
 };
 SEITEN.thema = p => {
   const t = THEMEN[p.id];
@@ -1765,11 +1776,11 @@ SEITEN.klassenarbeit = p => {
   const k = p.klasse || S.klasse;
   kopf("Klassenarbeit üben", true);
   const liste = themenFuer(k);
-  main().innerHTML = `<section class="karte"><div class="chips" id="kl">${KAT.klassen.filter(x => x.id !== "abi").map(x => `<button data-k="${x.id}" class="${x.id === k ? "an" : ""}">${ESC(x.titel)}</button>`).join("")}</div>
+  main().innerHTML = `<section class="karte">${klassenReiter(k, true)}
     <p class="klein">Wähle bis zu 3 Themen, die in der Arbeit drankommen:</p>
     <ul class="liste">${liste.map(t => `<li><label class="zeile"><input type="checkbox" value="${t.id}" style="width:22px;height:22px"><div class="tx">${ESC(t.titel)}</div>${ring(themaProzent(t))}</label></li>`).join("")}</ul>
     <div class="meldung falsch" id="m"></div><p><button class="knopf voll" id="los">Klassenarbeit starten (45 Minuten)</button></p></section>`;
-  $$("#kl button").forEach(b => b.onclick = () => { akt().p = {klasse: b.dataset.k}; zeige(); });
+  $$("#kl button").forEach(b => b.onclick = () => { akt().p = {klasse: b.dataset.k || b.dataset.ziel}; zeige(); });
   $$('input[type="checkbox"]').forEach(c => c.onchange = () => { if ($$('input:checked').length > 3) c.checked = false; });
   $("#los").onclick = async () => {
     const gew = $$('input:checked').map(c => c.value);
@@ -2429,9 +2440,9 @@ SEITEN.mehr = p => {
 SEITEN.formeln = p => {
   const k = p.klasse || S.klasse;
   kopf("Merkzettel nach Klassen", true);
-  main().innerHTML = `<div class="chips" id="kl">${KAT.klassen.map(x => `<button data-k="${x.id}" class="${x.id === k ? "an" : ""}">${ESC(x.titel)}</button>`).join("")}</div>
+  main().innerHTML = `${klassenReiter(k)}
     <section class="karte"><p><button class="knopf zweit voll" id="amstueck">Formelsammlung ${ESC(klasseTitel(k))} am Stück</button></p><ul class="liste">${themenFuer(k).map(t => `<li><button class="zeile" data-id="${t.id}"><div class="tx"><b>${ESC(t.titel)}</b><div class="klein">${t.ut.filter(u => u.merk).length} Merkkästen</div></div><span class="pfeil">›</span></button></li>`).join("")}</ul></section>`;
-  $$("#kl button").forEach(b => b.onclick = () => { akt().p = {klasse: b.dataset.k}; zeige(); });
+  $$("#kl button").forEach(b => b.onclick = () => { akt().p = {klasse: b.dataset.k || b.dataset.ziel}; zeige(); });
   $("#amstueck").onclick = () => geh("dokument", {klasse: k});
   $$("[data-id]").forEach(b => b.onclick = () => geh("dokument", {klasse: k, thema: b.dataset.id}));
 };
