@@ -332,10 +332,20 @@ const STUFEN = ["", "einfach", "mittel", "schwer"];
 const GEBIETE = [["analysis", "Analysis"], ["stochastik", "Stochastik"], ["geometrie", "Geometrie"]];
 
 const KAT = window.ABI_KATALOG || {klassen: [], laender: [], themen: [], abistil: []};
+const JAHRGANG = (window.ABI_LIZENZ || {}).jahrgang || "";   // z. B. "2027" → „Abitur 2027“
+KAT.klassen = KAT.klassen.map(k => k.id === "abi" && JAHRGANG ? Object.assign({}, k, {titel: `Abitur ${JAHRGANG}`}) : k);
 KAT.klassen = KAT.klassen.slice().reverse();          // Anzeige: Abitur, Oberstufe, Klasse 10 … 5
 const THEMEN = {}, UT = {}, STILMETA = {};
 KAT.themen.forEach(t => { THEMEN[t.id] = t; t.ut.forEach((u, i) => { UT[u.id] = Object.assign({thema: t, i}, u); }); });
 KAT.abistil.forEach(a => { STILMETA[a.id] = a; });
+// Klassenauswahl: Abitur und Oberstufe groß, Klasse 5–10 klein darunter
+function klassenWahl(id, gewaehlt) {
+  const knopf = (k, art, zusatz) => `<button data-k="${k.id}" class="${art} ${gewaehlt === k.id ? "an" : ""}">${ESC(k.titel)}${zusatz ? `<div class="klein" style="font-weight:400">${zusatz}</div>` : ""}</button>`;
+  const text = {abi: "Lernplan, Abi-Stil-Aufgaben und Probeprüfungen", ober: "Üben für Kurs und Klausur"};
+  const klein = (von, bis) => `<div class="klein" style="margin-top:6px">Klasse ${von}–${bis}</div><div class="chips umbruch">${KAT.klassen.filter(k => +k.id >= von && +k.id <= bis).map(k => knopf(k, "", "")).join("")}</div>`;
+  return `<div id="${id}">${KAT.klassen.filter(k => text[k.id]).map(k => knopf(k, "wahlkarte", text[k.id])).join("")}
+    <p style="margin:14px 0 0"><b>Lücken schließen</b></p>${klein(8, 10)}${klein(5, 7)}</div>`;
+}
 const klasseTitel = id => (KAT.klassen.find(k => k.id === id) || {titel: id}).titel;
 
 // ======================================================================== Vollversion (Freischaltcode)
@@ -377,10 +387,47 @@ function sha256hex(text) {
   return H.map(v => (v >>> 0).toString(16).padStart(8, "0")).join("");
 }
 function codeNormal(s) { let c = String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); if (c.startsWith("ABI") && c.length === 15) c = c.slice(3); return c; }
-function codeGueltig(code) { const c = codeNormal(code); return c.length === 12 && LIZ.h.includes(sha256hex(LIZ.salz + c).slice(0, 20)); }
-let VOLL = null;
-function voll() { if (VOLL === null) { const l = lies(LIZENZ); VOLL = LIZ.modus !== "probe" || !!(l && codeGueltig(l.c)); } return VOLL; }
-function freischalten(code) { if (!codeGueltig(code)) return false; schreib(LIZENZ, {c: codeNormal(code), d: heute()}); VOLL = true; return true; }
+// Stapel mit Frist stehen in LIZ.z: {einloesbar, bis, h}. einloesbar = bis wann der Code angenommen wird, bis = letzter Tag der Vollversion.
+function codeInfo(code) {
+  const c = codeNormal(code);
+  if (c.length !== 12) return null;
+  const p = sha256hex(LIZ.salz + c).slice(0, 20);
+  return LIZ.h.includes(p) ? {} : (LIZ.z || []).find(s => s.h.includes(p)) || null;
+}
+function codeGueltig(code) { return !!codeInfo(code); }
+const isoVon = tag => new Date(tag * 86400000).toISOString().slice(0, 10);
+const datumLang = iso => iso.split("-").reverse().join(".");
+let VOLL = null;                                          // {ja, bis, abgelaufen} für den Tag VOLL.tag
+function lizenzStand() {
+  if (VOLL && VOLL.tag === heute()) return VOLL;
+  VOLL = {tag: heute(), ja: LIZ.modus !== "probe", bis: "", abgelaufen: false};
+  const l = VOLL.ja ? null : lies(LIZENZ), i = l && codeInfo(l.c);
+  if (i) {
+    const z = Math.max(heute(), l.z || 0);                 // spätester Tag, an dem die App lief: Uhr zurückstellen hilft nicht
+    if (z !== l.z) schreib(LIZENZ, Object.assign({}, l, {z}));
+    VOLL.bis = i.bis || "";
+    VOLL.abgelaufen = !!i.bis && isoVon(z) > i.bis;
+    VOLL.ja = !VOLL.abgelaufen;
+  }
+  return VOLL;
+}
+function voll() { return lizenzStand().ja; }
+function freischalten(code) {                              // "" = geklappt, sonst der Grund
+  const i = codeInfo(code), tag = isoVon(heute());
+  if (!i) return codeNormal(code).length === 12 ? "Dieser Code ist nicht gültig." : "Ein Code hat 12 Zeichen, z. B. ABI-K7QM-4XZP-9RTA.";
+  if (i.bis && tag > i.bis) return `Dieser Code ist am ${datumLang(i.bis)} abgelaufen.`;
+  if (i.einloesbar && tag > i.einloesbar) return `Dieser Code konnte nur bis ${datumLang(i.einloesbar)} eingelöst werden.`;
+  schreib(LIZENZ, {c: codeNormal(code), d: heute(), z: heute()});
+  VOLL = null;
+  return "";
+}
+function fristHinweis() {                                  // Karte auf „Heute“: 14 Tage vor dem Ende und danach
+  const s = lizenzStand();
+  if (!s.bis || LIZ.modus !== "probe") return "";
+  const rest = tagVonDatum(s.bis) - heute();
+  if (!s.abgelaufen && rest > 14) return "";
+  return `<section class="karte" id="frist"><h2>Vollversion</h2><p>${s.abgelaufen ? `Deine Vollversion ist am ${datumLang(s.bis)} abgelaufen. Dein Lernstand bleibt erhalten.` : `Deine Vollversion gilt noch bis ${datumLang(s.bis)}.`}</p></section>`;
+}
 function oberThema(t) { return !klassenVon(t).some(k => /^\d+$/.test(k)); }        // nur Oberstufe/Abi (in keiner Klasse 5–10)
 function utGesperrt(uid) { if (voll()) return false; const u = UT[uid]; return !!u && oberThema(u.thema) && u.i >= LIZ.frei.ut; }
 function stilGesperrt(id) { if (voll()) return false; const m = STILMETA[id]; return !!m && KAT.abistil.filter(a => a.g === m.g).indexOf(m) >= LIZ.frei.stil; }
@@ -865,11 +912,11 @@ function seiteStart() {
   const zur = W.s > 1 ? `<button class="knopf zweit" id="zur">Zurück</button>` : "";
   let html = "", grund = "";
   if (W.s === 1) {
-    html = `<h1>Willkommen!</h1>
-    <p>Mathe üben von <b>Klasse 5 bis zum Abitur</b>: kurze Aufgaben mit Sofort-Korrektur, Lösungswegen Schritt für Schritt,
-    Kurztests, Klassenarbeiten, Aufgaben im Abi-Stil und ein Lernplan bis zur Prüfung.</p>
+    html = `<h1>${JAHRGANG ? `Abitur ${JAHRGANG} – willkommen!` : "Willkommen!"}</h1>
+    <p>Mathe üben für <b>Abitur und Oberstufe</b>: kurze Aufgaben mit Sofort-Korrektur, Lösungswegen Schritt für Schritt,
+    Kurztests, Aufgaben im Abi-Stil und ein Lernplan bis zur Prüfung. Dazu Klasse 5 bis 10, um Lücken zu schließen.</p>
     <div class="feld"><label for="name">Wie heißt du?</label><input id="name" class="text" maxlength="30" autocomplete="off" placeholder="Vorname" value="${ESC(W.name)}"></div>
-    <div class="feld"><label>In welcher Klasse bist du?</label><div class="chips" id="kl">${KAT.klassen.map(k => `<button data-k="${k.id}" class="${W.klasse === k.id ? "an" : ""}">${ESC(k.titel)}</button>`).join("")}</div></div>
+    <div class="feld"><label>Was möchtest du üben?</label>${klassenWahl("kl", W.klasse)}</div>
     <div class="feld"><label for="land">Bundesland <span class="klein">(ordnet die Themen den Klassen zu und legt die Prüfungsregeln fest)</span></label>
       <select id="land" class="text">${KAT.laender.map(l => `<option value="${l.id}" ${W.land === l.id ? "selected" : ""}>${ESC(l.titel)}</option>`).join("")}</select></div>
     <p class="klein">Name und Lernstand bleiben nur auf diesem Gerät. Kein Konto, keine Werbung.</p>`;
@@ -1090,6 +1137,7 @@ SEITEN.heute = () => {
       <button class="knopf zweit klein" id="zurvoll">Freischalten</button></div></section>`);
     sperrKarteBinden();
   }
+  main().insertAdjacentHTML("afterbegin", fristHinweis());
 };
 function karteLaufend() {
   const L = S.laufend, P = S.pruefung;
@@ -2281,12 +2329,12 @@ SEITEN.mehr = p => {
   const abi = ABI(), app = !!(window.AbiApp && window.AbiApp.erinnerung);
   main().innerHTML = `<section class="karte"><h2>Profil</h2>
       <div class="feld"><label for="pname">Name</label><input id="pname" class="text" maxlength="30" value="${ESC(S.name)}"></div>
-      <div class="feld"><label>Klasse</label><div class="chips" id="pkl">${KAT.klassen.map(k => `<button data-k="${k.id}" class="${S.klasse === k.id ? "an" : ""}">${ESC(k.titel)}</button>`).join("")}</div></div>
+      <div class="feld"><label>Klasse</label>${klassenWahl("pkl", S.klasse)}</div>
       <div class="feld"><label for="pland">Bundesland</label><select id="pland" class="text">${KAT.laender.map(l => `<option value="${l.id}" ${S.land === l.id ? "selected" : ""}>${ESC(l.titel)}</option>`).join("")}</select></div>
       <div class="feld"><label>Profile auf diesem Gerät</label><div class="chips">${PR.liste.map(x => `<button data-p="${x.id}" class="${x.id === PR.aktiv ? "an" : ""}">${ESC(x.name || "(neu)")}</button>`).join("")}<button id="pneu">＋ Profil</button></div></div></section>
-    ${LIZ.modus === "probe" ? `<section class="karte" id="vollversion"><h2>Vollversion</h2>${voll() ? (() => { const l = lies(LIZENZ) || {}; return `<p class="meldung ok" id="lstatus">✓ Vollversion freigeschaltet${l.d ? ` am ${datumVon(l.d)}` : ""} · Code …${ESC(String(l.c || "").slice(-4))}</p>
+    ${LIZ.modus === "probe" ? `<section class="karte" id="vollversion"><h2>Vollversion</h2>${voll() ? (() => { const l = lies(LIZENZ) || {}; return `<p class="meldung ok" id="lstatus">✓ Vollversion${JAHRGANG ? ` Abitur ${JAHRGANG}` : ""} freigeschaltet${lizenzStand().bis ? `, gültig bis ${datumLang(lizenzStand().bis)}` : ""}${l.d ? ` am ${datumVon(l.d)}` : ""} · Code …${ESC(String(l.c || "").slice(-4))}</p>
       <p class="klein">Gilt auf diesem Gerät für alle Profile. Auf einem neuen Gerät einfach den Code noch einmal eingeben.</p>`; })()
-      : `<p class="klein" id="lstatus">Du nutzt die Probierversion. Frei: ${probeText()}</p>
+      : `${lizenzStand().abgelaufen ? `<p class="meldung falsch" id="labgelaufen">Deine Vollversion ist am ${datumLang(lizenzStand().bis)} abgelaufen. Dein Lernstand bleibt erhalten.</p>` : ""}<p class="klein" id="lstatus">Du nutzt die Probierversion. Frei: ${probeText()}</p>
       <div class="feld"><label for="lcode">Freischaltcode</label><input id="lcode" class="text" placeholder="ABI-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"></div>
       <div class="reihe"><button class="knopf" id="lok">Freischalten</button>${LIZ.kauf ? `<a class="knopf zweit" id="lkauf" href="${ESC(LIZ.kauf)}" target="_blank" rel="noopener">Code kaufen</a>` : ""}</div>
       <div class="meldung" id="lm"></div><p class="klein">Der Code wird nur auf diesem Gerät geprüft – ohne Konto, ohne Internet. Er gilt für alle Profile.</p>`}</section>` : ""}
@@ -2348,8 +2396,9 @@ SEITEN.mehr = p => {
   }
   if ($("#lok")) {
     const los = () => {
-      if (freischalten($("#lcode").value)) { toast("Vollversion freigeschaltet – viel Erfolg!"); akt().y = 0; zeige(); }
-      else { $("#lm").className = "meldung falsch"; $("#lm").textContent = codeNormal($("#lcode").value).length === 12 ? "Dieser Code ist nicht gültig." : "Ein Code hat 12 Zeichen, z. B. ABI-K7QM-4XZP-9RTA."; }
+      const grund = freischalten($("#lcode").value);
+      if (!grund) { toast("Vollversion freigeschaltet – viel Erfolg!"); akt().y = 0; zeige(); }
+      else { $("#lm").className = "meldung falsch"; $("#lm").textContent = grund; }
     };
     $("#lok").onclick = los;
     $("#lcode").onkeydown = e => { if (e.key === "Enter") los(); };
@@ -2503,8 +2552,8 @@ function codeAusLink() {                 // Freischalt-Link: …/#code=ABI-XXXX-
   if (!m) return;
   history.replaceState(history.state, "", location.pathname + location.search);
   if (LIZ.modus !== "probe") return;
-  const war = voll(), ok = war || freischalten(m[1]);
-  setTimeout(() => toast(war ? "Die Vollversion ist schon freigeschaltet." : ok ? "Vollversion freigeschaltet – viel Erfolg!" : "Der Freischaltcode im Link ist nicht gültig."), 300);
+  const war = voll(), grund = war ? "" : freischalten(m[1]), ok = !grund;
+  setTimeout(() => toast(war ? "Die Vollversion ist schon freigeschaltet." : ok ? "Vollversion freigeschaltet – viel Erfolg!" : grund), 300);
   if (ok && !war && S && S.eingerichtet && !R) zeige();
 }
 codeAusLink();
