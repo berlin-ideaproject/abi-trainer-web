@@ -257,6 +257,10 @@ nav.leiste button.an .ic{stroke-width:2.3}
 .aktion{gap:6px}.aktion .knopf{flex:1 1 auto;min-width:0;padding-left:10px;padding-right:10px;line-height:1.2;font-size:.9375rem;gap:6px}.aktion .knopf.zweit{flex:0 1 auto}
 .kopf .chip[hidden]{display:none}
 details summary{cursor:pointer}
+.faq details{border-top:1px solid var(--rand);padding:4px 0}
+.faq h2+details{border-top:0}
+.faq summary{font-weight:600;padding:10px 0;min-height:44px}
+.faq p{margin:0 0 10px}
 </style>
 <script src="daten/katalog.js"></script>
 <script src="regeln.js"></script>
@@ -2334,6 +2338,64 @@ SEITEN.merkliste = () => {
   $$("[data-stil]").forEach(b => b.onclick = () => geh("stil", {id: b.dataset.stil}));
 };
 
+// ======================================================================== Häufige Fragen
+// Gültiges JSON zwischen FAQ-ANFANG und FAQ-ENDE: Das Eduki-Heft (mathegen/abitur/weg.py) liest denselben Text.
+// Eintrag: [Frage, Antwort, 1 = nur auf der Website (nicht in der Kauf-App)], **fett** ist erlaubt.
+const FAQ = /*FAQ-ANFANG*/[
+  ["Erste Schritte", [
+    ["Wie fange ich an?", "Einmal einrichten, das dauert etwa 2 Minuten: Name und Klasse, Kurs, Prüfungsdatum, Lerntage und Minuten. Danach am besten den **Einstufungstest** machen (12 Aufgaben, etwa 20 Minuten). Auf **Heute** steht dann, was du heute übst."],
+    ["Muss ich den Einstufungstest machen?", "Nein. Tippe auf **Ohne Test beginnen**. Du kannst ihn später unter **Tests** nachholen. Mit Test passt der Lernplan besser zu dir."],
+    ["Ich weiß mein Prüfungsdatum noch nicht. Was nun?", "Wähle **Weiß ich noch nicht**. Trage das Datum später unter **Mehr → Lernplan und Prüfung** ein. Erst mit Datum gibt es den Wochenplan. Das Datum erfährst du in deiner Schule."],
+    ["Wie lege ich mir ein Symbol auf den Startbildschirm?", "iPhone und iPad: in Safari auf **Teilen** tippen, dann **Zum Home-Bildschirm**. Android: in Chrome auf die **drei Punkte**, dann **Zum Startbildschirm hinzufügen**. Mache das am besten ganz am Anfang.", 1]
+  ]],
+  ["Üben und Lernplan", [
+    ["Woher weiß der Plan, was ich üben soll?", "Aus deinem Einstufungstest, deinen Antworten und den Tagen bis zur Prüfung. Schwache Themen kommen öfter dran. Was du falsch hattest, kommt bald wieder."],
+    ["Ich habe einen Tag verpasst. Ist das schlimm?", "Nein. Der **Wochenplan** verteilt den Stoff neu auf die Tage, die noch bleiben."],
+    ["Wie ändere ich Lerntage, Minuten oder Kurs?", "Unter **Mehr → Lernplan und Prüfung**. Der Plan wird sofort neu berechnet."],
+    ["Wo finde ich Aufgaben, die ich falsch hatte?", "Unter **Stand → Meine Fehler**. Richtig gelöst verschwinden sie dort wieder."],
+    ["Ich komme bei einer Aufgabe nicht weiter.", "Tippe auf **Tipp** oder öffne die **Formeln**. Hilft das nicht, tippe auf **Weiß ich nicht**: Dann siehst du den Lösungsweg Schritt für Schritt."],
+    ["Ich glaube, eine Aufgabe ist falsch.", "Tippe bei der Aufgabe auf **Fehler melden**. Die Nummer der Aufgabe wird dann kopiert. Schick sie uns mit einer kurzen Beschreibung, zum Beispiel als Nachricht über Eduki."]
+  ]],
+  ["Prüfung", [
+    ["Was ist der Unterschied zwischen Prüfungsteil A und Prüfungssimulation?", "**Prüfungsteil A** sind 8 kurze Aufgaben ohne Taschenrechner in 30 Minuten. Die **Prüfungssimulation** ist eine ganze Probeprüfung mit Teil A und Teil B. Du kannst sie unter Prüfungszeit (**Echt**) oder ohne Druck (**Training**) machen."],
+    ["Gelten die Zeiten auch für mein Bundesland?", "Nicht immer. Wo die Regeln deines Landes noch fehlen, nutzt die Simulation die Zeiten aus Berlin und sagt dir das. Verbindlich ist, was deine Schule dir sagt."],
+    ["Sind das echte Abituraufgaben?", "Nein. Alle Aufgaben sind selbst erstellt. Sie sind **im Abi-Stil**, also so aufgebaut wie in der Prüfung."],
+    ["Wie sicher ist die Prognose unter Stand?", "Sie ist eine Schätzung aus deinen letzten Probeprüfungen. In der echten Prüfung zählen auch Tagesform, Aufgaben und Bewertung."]
+  ]],
+  ["Vollversion und Code", [
+    ["Was ist kostenlos?", "Klasse 5 bis 10 komplett, in Oberstufe und Abitur das erste Unterthema je Thema, 2 Abi-Stil-Aufgaben je Gebiet, Einstufungstest, Lernplan, Formelsammlung und Merkzettel.", 1],
+    ["Was bringt die Vollversion?", "Alle Unterthemen der Oberstufe und des Abiturs, alle Abi-Stil-Aufgaben und die Prüfungssimulation. Sie gilt bis **31.07.2027**.", 1],
+    ["Woher bekomme ich einen Code?", "Er steht im Heft **Dein Weg zum Abitur Mathe 2027** von Berlin Ideaproject auf Eduki, auf der letzten Seite.", 1],
+    ["Wo gebe ich den Code ein?", "Unter **Mehr → Vollversion** in das Feld **Freischaltcode**, dann auf **Freischalten** tippen. Noch schneller: den QR-Code aus dem Heft mit der Kamera scannen.", 1],
+    ["Kann ich den Code auf Handy und Computer benutzen?", "Ja, auf deinen eigenen Geräten. Gib ihn **gleich am Anfang auf allen Geräten** ein, denn er lässt sich nur bis zu dem Datum einlösen, das neben dem Code steht.", 1],
+    ["Was passiert nach dem Einlöse-Datum?", "Auf den Geräten, die schon freigeschaltet sind, bleibt alles offen bis 31.07.2027. Nur neue Geräte nehmen den Code dann nicht mehr an.", 1],
+    ["Mein Code geht nicht mehr, zum Beispiel nach einem Handywechsel.", "Schreib uns über Eduki, wo du das Heft gekauft hast. Du bekommst einen Ersatzcode.", 1],
+    ["Darf ich den Code weitergeben?", "Nein. Er ist nur für dich und deine eigenen Geräte.", 1]
+  ]],
+  ["Fortschritt und Geräte", [
+    ["Wie nehme ich meinen Fortschritt auf ein anderes Gerät mit?", "**Altes Gerät:** Mehr → Daten sichern → **Als Datei speichern**. Schick dir die Datei selbst, zum Beispiel per E-Mail oder Cloud. **Neues Gerät:** Abi-Trainer öffnen, kurz einrichten, dann Mehr → Daten sichern → **Datei laden** und die Datei wählen."],
+    ["Geht das auch ohne Datei?", "Ja. Auf dem alten Gerät **Code anzeigen** und den langen Text kopieren. Auf dem neuen Gerät **Code eingeben**, einfügen und **Übernehmen** tippen. Fotos vom Rechenweg kommen dabei nicht mit."],
+    ["Gleichen sich Handy und Computer von allein ab?", "Nein. Dein Lernstand liegt nur auf dem Gerät. Beim Laden **ersetzt** der geladene Stand den alten. Übe deshalb am besten auf einem Hauptgerät."],
+    ["Wird die Vollversion mit übertragen?", "Nein. Gib deinen Freischaltcode auf dem neuen Gerät noch einmal ein.", 1],
+    ["Kann mein Lernstand verloren gehen?", "Ja, wenn du die Browserdaten löschst oder im privaten Fenster übst. Auf iPhone und iPad kann Safari Daten auch löschen, wenn du die Website länger nicht öffnest. Speichere deshalb einmal pro Woche eine Datei unter **Mehr → Daten sichern**.", 1],
+    ["Auf dem iPhone fehlt mein Lernstand im Symbol vom Home-Bildschirm.", "Safari und das Symbol speichern getrennt. Entscheide dich für einen Weg, am besten für das Symbol, und gib dort auch deinen Code ein. Deinen Lernstand nimmst du mit **Daten sichern** mit.", 1],
+    ["Können zwei Personen ein Gerät benutzen?", "Ja. Lege unter **Mehr → Profil** mit **＋ Profil** ein zweites Profil an. Jedes Profil hat seinen eigenen Lernstand."]
+  ]],
+  ["Technik und Datenschutz", [
+    ["Brauche ich Internet?", "Beim ersten Öffnen ja. Unter **Mehr → Offline** kannst du alle Aufgaben speichern. Danach übst du auch ohne Netz.", 1],
+    ["Brauche ich ein Konto?", "Nein. Es gibt kein Konto und keine Werbung."],
+    ["Welche Daten werden gespeichert?", "Name, Lernstand und Fotos bleiben auf deinem Gerät. Beim Öffnen der Website verarbeitet der Server von GitHub technische Daten wie die IP-Adresse, so wie bei jeder Website.", 1],
+    ["Gibt es eine App?", "Im Moment ist es eine Website. Sie läuft auf Handy, Tablet und Computer im Browser.", 1],
+    ["Wie lösche ich meine Daten?", "Unter **Mehr → Zurücksetzen und löschen**. Das lässt sich nicht rückgängig machen."]
+  ]]
+]/*FAQ-ENDE*/;
+SEITEN.faq = () => {
+  kopf("Häufige Fragen", true);
+  const web = LIZ.modus === "probe", text = s => ESC(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  main().innerHTML = FAQ.map(([g, l]) => [g, l.filter(x => web || !x[2])]).filter(([, l]) => l.length).map(([g, l]) =>
+    `<section class="karte faq"><h2>${ESC(g)}</h2>${l.map(([f, a]) => `<details><summary>${ESC(f)}</summary><p>${text(a)}</p></details>`).join("")}</section>`).join("");
+};
+
 // ======================================================================== Reiter „Mehr“
 SEITEN.mehr = p => {
   kopf("Mehr", false);
@@ -2360,7 +2422,8 @@ SEITEN.mehr = p => {
       ${abi ? `<li><button class="zeile" data-geh="wochenplan"><div class="tx"><b class="mit-ic">${ic("kalender")} Wochenplan bis zur Prüfung</b></div><span class="pfeil">›</span></button></li>
       <li><button class="zeile" data-geh="pruefung"><div class="tx"><b class="mit-ic">${ic("hut")} Prüfungssimulation</b></div><span class="pfeil">›</span></button></li>
       <li><button class="zeile" data-geh="stilliste"><div class="tx"><b class="mit-ic">${ic("stift")} Abi-Stil-Aufgaben</b></div><span class="pfeil">›</span></button></li>` : ""}
-      <li><button class="zeile" data-geh="merkliste"><div class="tx"><b class="mit-ic">${ic("lesezeichen")} Gemerkte Aufgaben</b></div><span class="pfeil">›</span></button></li></ul></section>
+      <li><button class="zeile" data-geh="merkliste"><div class="tx"><b class="mit-ic">${ic("lesezeichen")} Gemerkte Aufgaben</b></div><span class="pfeil">›</span></button></li>
+      <li><button class="zeile" data-geh="faq"><div class="tx"><b class="mit-ic">${ic("birne")} Häufige Fragen</b></div><span class="pfeil">›</span></button></li></ul></section>
     <section class="karte"><h2>Einstellungen</h2>
       <div class="zwischen" style="padding:6px 0"><span>Darstellung</span><select id="dunkel" class="text" style="max-width:170px">${[["system", "wie System"], ["aus", "hell"], ["an", "dunkel"]].map(([v, t]) => `<option value="${v}" ${S.einst.dunkel === v ? "selected" : ""}>${t}</option>`).join("")}</select></div>
       <label class="zwischen" style="padding:6px 0"><span>Große Schrift <span class="klein">(zusätzlich zur Systemschrift)</span></span><input type="checkbox" id="gross" ${S.einst.gross ? "checked" : ""} style="width:24px;height:24px"></label>
